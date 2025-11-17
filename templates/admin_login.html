@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Login - HOSPITIUM{% endblock %}
+
+{% block navlink %}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+	<div class="row justify-content-center align-items-center min-vh-100">
+		<div class="col-md-5">
+			<div class="card shadow-lg border-danger">
+				<div class="card-body p-5">
+					<h3 class="card-title text-center mb-2 text-danger">Admin Login</h3>
+					<p class="text-center text-muted mb-4">Hospital Administration Panel</p>
+					
+					{% if error %}
+					<div class="alert alert-danger alert-dismissible fade show" role="alert">
+						{{ error }}
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					</div>
+					{% endif %}
+
+					<form method="POST" action="{{ url_for('admin_login') }}">
+						<div class="mb-3">
+							<label for="username" class="form-label">Username</label>
+							<input type="text" class="form-control" id="username" name="username" required autofocus>
+							<small class="text-muted">Your admin username</small>
+						</div>
+
+						<div class="mb-3">
+							<label for="password" class="form-label">Password</label>
+							<input type="password" class="form-control" id="password" name="password" required>
+						</div>
+
+						<div class="d-grid gap-2 mb-3">
+							<button type="submit" class="btn btn-danger btn-lg">Login</button>
+						</div>
+
+						<div class="alert alert-warning" role="alert">
+							<strong>Admin Access Only:</strong> This login is restricted to hospital administrators. If you are a doctor or patient, please use the appropriate login option.
+						</div>
+
+						<p class="text-center"><a href="/">Back to Home</a></p>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

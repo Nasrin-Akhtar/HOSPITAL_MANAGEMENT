@@ -1,0 +1,447 @@
+2025-11-17 00:47:21,926 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8010
+ * Running on http://192.168.1.7:8010
+2025-11-17 00:47:21,926 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 00:47:21,927 - INFO -  * Restarting with stat
+2025-11-17 00:47:22,621 - WARNING -  * Debugger is active!
+2025-11-17 00:47:22,639 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 00:48:04,722 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:04] code 400, message Bad request version ('Z\x97`\x15kGts¨`Ê\x04â"IåËU')
+2025-11-17 00:48:04,724 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:04] "[31m[1m\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03<§ø¯ ©=é_f,\x89üb÷Ä\x01\x16\x13Ârc\x0f³UÆ7\x11{@e\x97 C~DZ(lä´ÿëðÐ*\x8b\x1a\x0fÎD0ÞÂ\x1cZí\x11 ©þÔ\x0f\x8fz\x00 zz\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85\x8a\x8a\x00\x00\x003\x04ï\x04íúú\x00\x01\x00\x11ì\x04ÀvI\x0f^úv¦*\x15?Ì¦U\x80¾þ\x07\x0cx%\x9a "¯4v\x8b\x06s¢5Â*ý«bÑ»\x13qp\x0bZ\x97`\x15kGts¨`Ê\x04â"IåËU[0m" 400 -
+2025-11-17 00:48:04,737 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:04] code 400, message Bad request version ('**\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06')
+2025-11-17 00:48:04,738 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:04] "[31m[1m\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03çïqÐ\x14K\x8a¢ójë:¶)2þ)?\x17B`l\x0e}gu\x84¾§ì?Ê gm?k7zð\x89Ót(yñÜRKékwícÞN®ú\x84r2üÞÕ~\x00 **\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85[0m" 400 -
+2025-11-17 00:48:04,985 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:04] code 400, message Bad request version ('\x00\x02\x01\x00\x00')
+2025-11-17 00:48:04,985 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:04] "[31m[1m\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03\x89yZ4Ý\x9ca\x12Z\x03GZÒâ8¶\x8eº'?%²Þ¤\x04äÑ\x1aØF\x91§ \x07~;2¥ï#\x8cD9\x11l \x1bô6°U\x8c#\x90ób\x97\x9c5\x9bú½ý\x0cÊ\x00 ªª\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06¥ÚÚ\x00\x00\x00\x1b\x00\x03\x02\x00\x02ÿ\x01\x00\x01\x00\x00\x0d\x00\x12\x00\x10\x04\x03\x08\x04\x04\x01\x05\x03\x08\x05\x05\x01\x08\x06\x06\x01\x00\x0b\x00\x02\x01\x00\x00[0m" 400 -
+2025-11-17 00:48:05,048 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:05] code 400, message Bad request version ('\x88T%\x9c')
+2025-11-17 00:48:05,048 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:05] "[31m[1m\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03\x0b!\x8fÛI­ÉÙ\x03°&,ù½dgò9\x80\x1f(£´\x8d\x85\x83)7À5\x13` ãO\x1caÁÿ\x89\x0dkÈ\x09\x97"CRµ\x80í#\x7fÇè\x1e\x91|\x1a:\x05Î)\x8fY\x00 JJ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06¥zz\x00\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x00+\x00\x07\x06ZZ\x03\x04\x03\x03\x003\x04ï\x04íÚÚ\x00\x01\x00\x11ì\x04À¶\x8c(6\x9c?¶8vð(-\x05,Ä\x9b")\x88\x91©\x99\x03ÆÛJe\x97f±Ês'<PWhæ\x8b\x8a\x82Owô\x9c× \x92Bæ\x9c\x8dç¸|äN\x90d\x9dU\x14R9\x16£\x01$¦YT^?°eU÷»\x83ØQßUy\x10Q\x13©ã\x9fxq©ë\x91\x83Ã .}\x12 \x88@$ì\x19ª{+Q\x0b\x93 \x1ed³\x0bÉÉèG¶2ô4#ÄHBa6\x1aè¶m\x0ck\x1e×|°Ìs_e¸\x8c\x0c\x88T%\x9c[0m" 400 -
+2025-11-17 00:48:05,049 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:05] code 400, message Bad HTTP/0.9 request type ('\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03¥oû)ôÞ,>²¿³¥|©!f¹Ãx\x12ûhChÔ¶E')
+2025-11-17 00:48:05,049 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:05] "[31m[1m\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03¥oû)ôÞ,>²¿³¥|©!f¹Ãx\x12ûhChÔ¶E\x1få[0m" 400 -
+2025-11-17 00:48:05,300 - ERROR - 127.0.0.1 - - [17/Nov/2025 00:48:05] code 400, message Bad request version ('\x11')
+2025-11-17 00:48:05,301 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:05] "[31m[1m\x16\x03\x01\x06Ò\x01\x00\x06Î\x03\x03-¡6þ\x13R\x01\x04ó\x87ÿ\x00º\x84îÂcE\\\x8a\x9bÔg\x83\x06tÔ\x1d¶ñ¾y \x16ûÌ0\x13¼À}\x9a\x09j_è\x07¥l{\x01Ø\x8deb\x86Ûó\x01\x9f\x8d&°ä\x1d\x00 \x1a\x1a\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06eêê\x00\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x00\x12\x00\x00\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhostþ\x0d\x00Ú\x00\x00\x01\x00\x01*\x00 \x11[0m" 400 -
+2025-11-17 00:48:22,262 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:22] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 00:48:22,325 - INFO - 127.0.0.1 - - [17/Nov/2025 00:48:22] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-17 00:50:15,136 - INFO - 127.0.0.1 - - [17/Nov/2025 00:50:15] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 00:50:44,560 - INFO -  * Detected change in 'D:\\hospital_management\\main.py', reloading
+2025-11-17 00:50:44,716 - INFO -  * Restarting with stat
+2025-11-17 00:50:46,226 - WARNING -  * Debugger is active!
+2025-11-17 00:50:46,235 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 12:06:11,857 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8010
+ * Running on http://192.168.1.7:8010
+2025-11-17 12:06:11,873 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 12:06:11,880 - INFO -  * Restarting with stat
+2025-11-17 12:06:12,890 - WARNING -  * Debugger is active!
+2025-11-17 12:06:12,942 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 12:06:28,204 - INFO - 127.0.0.1 - - [17/Nov/2025 12:06:28] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 12:06:32,054 - INFO - 127.0.0.1 - - [17/Nov/2025 12:06:32] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 12:07:06,682 - INFO - 127.0.0.1 - - [17/Nov/2025 12:07:06] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 12:07:10,103 - INFO - 127.0.0.1 - - [17/Nov/2025 12:07:10] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 12:07:11,595 - INFO - 127.0.0.1 - - [17/Nov/2025 12:07:11] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:08:44,135 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8010
+ * Running on http://192.168.1.7:8010
+2025-11-17 13:08:44,144 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 13:08:44,148 - INFO -  * Restarting with stat
+2025-11-17 13:08:45,282 - WARNING -  * Debugger is active!
+2025-11-17 13:08:45,303 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 13:08:51,584 - INFO - 127.0.0.1 - - [17/Nov/2025 13:08:51] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:09:13,258 - INFO - 127.0.0.1 - - [17/Nov/2025 13:09:13] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:09:55,392 - INFO - 127.0.0.1 - - [17/Nov/2025 13:09:55] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:33:24,726 - INFO - 127.0.0.1 - - [17/Nov/2025 13:33:24] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:34:26,007 - INFO - 127.0.0.1 - - [17/Nov/2025 13:34:26] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:34:35,258 - INFO - 127.0.0.1 - - [17/Nov/2025 13:34:35] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:34:38,674 - INFO - 127.0.0.1 - - [17/Nov/2025 13:34:38] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:35:42,997 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 13:35:43,311 - INFO -  * Restarting with stat
+2025-11-17 13:35:45,154 - WARNING -  * Debugger is active!
+2025-11-17 13:35:45,176 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 13:37:51,462 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 13:37:51,598 - INFO -  * Restarting with stat
+2025-11-17 13:37:52,481 - WARNING -  * Debugger is active!
+2025-11-17 13:37:52,483 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 13:37:59,902 - INFO - 127.0.0.1 - - [17/Nov/2025 13:37:59] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:01,703 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:01] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:15,438 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8010
+ * Running on http://192.168.1.7:8010
+2025-11-17 13:38:15,447 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 13:38:15,449 - INFO -  * Restarting with stat
+2025-11-17 13:38:16,134 - WARNING -  * Debugger is active!
+2025-11-17 13:38:16,136 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 13:38:22,055 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:22] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:23,565 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:23] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:24,527 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:24] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:25,694 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:25] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:37,138 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:37] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:37,717 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:37] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:38:44,194 - INFO - 127.0.0.1 - - [17/Nov/2025 13:38:44] "[33mGET / HTTP/1.1[0m" 404 -
+2025-11-17 13:39:56,872 - INFO -  * Detected change in 'D:\\hospital_management\\main.py', reloading
+2025-11-17 13:39:56,999 - INFO -  * Restarting with stat
+2025-11-17 13:41:10,555 - INFO -  * Restarting with stat
+2025-11-17 14:12:28,028 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 14:12:28,117 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 14:12:28,119 - INFO -  * Restarting with stat
+2025-11-17 14:12:29,000 - WARNING -  * Debugger is active!
+2025-11-17 14:12:29,019 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 14:12:47,412 - INFO - 127.0.0.1 - - [17/Nov/2025 14:12:47] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-11-17 14:12:47,506 - INFO - 127.0.0.1 - - [17/Nov/2025 14:12:47] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 14:12:47,507 - INFO - 127.0.0.1 - - [17/Nov/2025 14:12:47] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 14:12:47,633 - INFO - 127.0.0.1 - - [17/Nov/2025 14:12:47] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=fn94Yuwv1nHFWSTBkrEZ HTTP/1.1" 200 -
+2025-11-17 14:12:47,649 - INFO - 127.0.0.1 - - [17/Nov/2025 14:12:47] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 14:58:32,514 - INFO -  * Detected change in 'D:\\hospital_management\\main.py', reloading
+2025-11-17 14:58:33,105 - INFO -  * Restarting with stat
+2025-11-17 14:58:34,634 - WARNING -  * Debugger is active!
+2025-11-17 14:58:34,642 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:01:12,099 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:01:12,099 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:01:12,101 - INFO -  * Restarting with stat
+2025-11-17 15:01:12,776 - WARNING -  * Debugger is active!
+2025-11-17 15:01:12,779 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:01:35,108 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:35] "GET / HTTP/1.1" 200 -
+2025-11-17 15:01:35,256 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:35] "[35m[1mGET /static/assets/logo.png HTTP/1.1[0m" 500 -
+2025-11-17 15:01:35,258 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:35] "[35m[1mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 500 -
+2025-11-17 15:01:40,361 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:40] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:01:40,609 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:40] "GET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-11-17 15:01:40,614 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:40] "GET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-11-17 15:01:40,644 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:40] "GET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=v6lHqnC3KoY8qbgFMdfx HTTP/1.1" 200 -
+2025-11-17 15:01:40,668 - INFO - 127.0.0.1 - - [17/Nov/2025 15:01:40] "GET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-17 15:03:02,657 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:03:02,817 - INFO -  * Restarting with stat
+2025-11-17 15:03:03,843 - WARNING -  * Debugger is active!
+2025-11-17 15:03:03,845 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:04:10,815 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:04:10,950 - INFO -  * Restarting with stat
+2025-11-17 15:04:11,803 - WARNING -  * Debugger is active!
+2025-11-17 15:04:11,806 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:04:18,440 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:04:18,440 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:04:18,441 - INFO -  * Restarting with stat
+2025-11-17 15:04:19,148 - WARNING -  * Debugger is active!
+2025-11-17 15:04:19,151 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:04:22,787 - INFO - 127.0.0.1 - - [17/Nov/2025 15:04:22] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:04:22,880 - INFO - 127.0.0.1 - - [17/Nov/2025 15:04:22] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:04:22,880 - INFO - 127.0.0.1 - - [17/Nov/2025 15:04:22] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:04:22,905 - INFO - 127.0.0.1 - - [17/Nov/2025 15:04:22] "GET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=7X4vrkK28B6uODc5oNre HTTP/1.1" 200 -
+2025-11-17 15:04:22,917 - INFO - 127.0.0.1 - - [17/Nov/2025 15:04:22] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:06:30,572 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:06:30,705 - INFO -  * Restarting with stat
+2025-11-17 15:06:31,647 - WARNING -  * Debugger is active!
+2025-11-17 15:06:31,650 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:06:38,955 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:06:38,955 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:06:38,957 - INFO -  * Restarting with stat
+2025-11-17 15:06:39,617 - WARNING -  * Debugger is active!
+2025-11-17 15:06:39,620 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:06:44,888 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:44] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:06:44,988 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:44] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:06:44,989 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:44] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:06:45,007 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:45] "GET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1" 200 -
+2025-11-17 15:06:45,016 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:45] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:06:46,575 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:46] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:06:46,590 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:46] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:06:46,591 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:46] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:06:46,606 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:46] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1[0m" 304 -
+2025-11-17 15:06:46,618 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:46] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:06:48,305 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:48] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:06:48,320 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:48] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:06:48,321 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:48] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:06:48,332 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:48] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1[0m" 304 -
+2025-11-17 15:06:48,343 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:48] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:06:57,319 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:57] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:06:57,334 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:57] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:06:57,335 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:57] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:06:57,342 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:57] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1[0m" 304 -
+2025-11-17 15:06:57,356 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:57] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:06:58,767 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:58] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:06:58,785 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:58] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:06:58,786 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:58] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:06:58,799 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:58] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1[0m" 304 -
+2025-11-17 15:06:58,809 - INFO - 127.0.0.1 - - [17/Nov/2025 15:06:58] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:07:05,306 - INFO - 127.0.0.1 - - [17/Nov/2025 15:07:05] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:07:05,327 - INFO - 127.0.0.1 - - [17/Nov/2025 15:07:05] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:07:05,332 - INFO - 127.0.0.1 - - [17/Nov/2025 15:07:05] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:07:05,344 - INFO - 127.0.0.1 - - [17/Nov/2025 15:07:05] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=ROULEqvIl7WsGmALAT9Z HTTP/1.1[0m" 304 -
+2025-11-17 15:10:55,987 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:10:56,137 - INFO -  * Restarting with stat
+2025-11-17 15:10:57,299 - WARNING -  * Debugger is active!
+2025-11-17 15:10:57,302 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:11:09,512 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:11:09,650 - INFO -  * Restarting with stat
+2025-11-17 15:11:10,610 - WARNING -  * Debugger is active!
+2025-11-17 15:11:10,612 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:13:49,987 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:13:50,117 - INFO -  * Restarting with stat
+2025-11-17 15:13:51,055 - WARNING -  * Debugger is active!
+2025-11-17 15:13:51,067 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:14:01,302 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:14:01,302 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:14:01,304 - INFO -  * Restarting with stat
+2025-11-17 15:14:02,008 - WARNING -  * Debugger is active!
+2025-11-17 15:14:02,010 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:14:09,084 - INFO - 127.0.0.1 - - [17/Nov/2025 15:14:09] "[35m[1mGET /login/admin HTTP/1.1[0m" 500 -
+2025-11-17 15:14:09,168 - INFO - 127.0.0.1 - - [17/Nov/2025 15:14:09] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-17 15:14:09,169 - INFO - 127.0.0.1 - - [17/Nov/2025 15:14:09] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-17 15:14:09,199 - INFO - 127.0.0.1 - - [17/Nov/2025 15:14:09] "GET /login/admin?__debugger__=yes&cmd=resource&f=console.png&s=LdubpqkR6py5BKZ4G99A HTTP/1.1" 200 -
+2025-11-17 15:14:09,209 - INFO - 127.0.0.1 - - [17/Nov/2025 15:14:09] "[36mGET /login/admin?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-17 15:16:18,151 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 15:16:18,279 - INFO -  * Restarting with stat
+2025-11-17 15:16:19,106 - WARNING -  * Debugger is active!
+2025-11-17 15:16:19,109 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:16:24,330 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:16:24,330 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:16:24,331 - INFO -  * Restarting with stat
+2025-11-17 15:16:24,998 - WARNING -  * Debugger is active!
+2025-11-17 15:16:25,000 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:16:28,872 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:28] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:16:28,945 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:28] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:16:36,763 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:36] "GET / HTTP/1.1" 200 -
+2025-11-17 15:16:36,804 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:16:36,807 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:36] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:16:39,676 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:39] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:16:39,715 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:39] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:16:58,195 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:58] "GET / HTTP/1.1" 200 -
+2025-11-17 15:16:58,248 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:58] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:16:58,248 - INFO - 127.0.0.1 - - [17/Nov/2025 15:16:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:17:01,308 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:01] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:17:01,352 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:17:05,016 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:05] "GET / HTTP/1.1" 200 -
+2025-11-17 15:17:05,056 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:17:05,056 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:05] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:17:07,009 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:07] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:17:07,049 - INFO - 127.0.0.1 - - [17/Nov/2025 15:17:07] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:17:56,465 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 15:17:56,465 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 15:17:56,466 - INFO -  * Restarting with stat
+2025-11-17 15:17:57,163 - WARNING -  * Debugger is active!
+2025-11-17 15:17:57,175 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 15:18:01,786 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:01] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:18:01,813 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:05,819 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:05] "GET / HTTP/1.1" 200 -
+2025-11-17 15:18:05,851 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:05,854 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:05] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:18:07,214 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:07] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:18:07,246 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:07] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:12,822 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:12] "GET / HTTP/1.1" 200 -
+2025-11-17 15:18:12,859 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:12,860 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:12] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:18:16,640 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:16] "GET / HTTP/1.1" 200 -
+2025-11-17 15:18:16,677 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:16] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:16,679 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:16] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:18:18,108 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:18] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 15:18:18,143 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:18] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:29,196 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:29] "POST /login/admin HTTP/1.1" 200 -
+2025-11-17 15:18:29,236 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:29] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:41,646 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:41] "POST /login/admin HTTP/1.1" 200 -
+2025-11-17 15:18:41,675 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:45,060 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:45] "GET / HTTP/1.1" 200 -
+2025-11-17 15:18:45,091 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:45] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 15:18:45,091 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:45] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 15:18:46,721 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:46] "[33mGET /login/doctor HTTP/1.1[0m" 404 -
+2025-11-17 15:18:51,199 - INFO - 127.0.0.1 - - [17/Nov/2025 15:18:51] "[33mGET /login/patient HTTP/1.1[0m" 404 -
+2025-11-17 16:38:35,648 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 16:38:35,668 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 16:38:35,671 - INFO -  * Restarting with stat
+2025-11-17 16:38:36,399 - WARNING -  * Debugger is active!
+2025-11-17 16:38:36,430 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 16:38:48,165 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:48] "GET / HTTP/1.1" 200 -
+2025-11-17 16:38:48,310 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:38:48,312 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:48] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 16:38:52,120 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:52] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 16:38:52,192 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:52] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:38:58,755 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:58] "GET / HTTP/1.1" 200 -
+2025-11-17 16:38:58,799 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:38:58,801 - INFO - 127.0.0.1 - - [17/Nov/2025 16:38:58] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 16:39:01,182 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:01] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 16:39:01,226 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:39:24,896 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:24] "GET / HTTP/1.1" 200 -
+2025-11-17 16:39:24,935 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:24] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:39:24,936 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:24] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 16:39:26,446 - INFO - 127.0.0.1 - - [17/Nov/2025 16:39:26] "[33mGET /login/patient HTTP/1.1[0m" 404 -
+2025-11-17 16:40:27,212 - INFO - 127.0.0.1 - - [17/Nov/2025 16:40:27] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 16:40:27,258 - INFO - 127.0.0.1 - - [17/Nov/2025 16:40:27] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 16:45:24,646 - INFO -  * Detected change in 'D:\\hospital_management\\main.py', reloading
+2025-11-17 16:45:24,806 - INFO -  * Restarting with stat
+2025-11-17 17:19:59,755 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 17:19:59,760 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 17:19:59,762 - INFO -  * Restarting with stat
+2025-11-17 17:20:00,515 - WARNING -  * Debugger is active!
+2025-11-17 17:20:00,519 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 17:20:04,696 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:04] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 17:20:04,907 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:20:08,730 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:08] "GET / HTTP/1.1" 200 -
+2025-11-17 17:20:08,771 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:20:08,774 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:08] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 17:20:12,638 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:12] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 17:20:12,684 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:20:41,207 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:41] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-17 17:20:41,217 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:41] "GET /login/admin?message_type=warning&message=None+doesn't+exist HTTP/1.1" 200 -
+2025-11-17 17:20:41,259 - INFO - 127.0.0.1 - - [17/Nov/2025 17:20:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:22:10,696 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:10] "GET / HTTP/1.1" 200 -
+2025-11-17 17:22:10,735 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:10] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:22:10,735 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:10] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 17:22:12,161 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:12] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 17:22:12,195 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:22:21,957 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:21] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-17 17:22:21,985 - INFO - 127.0.0.1 - - [17/Nov/2025 17:22:21] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:30:00,099 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:00] "GET / HTTP/1.1" 200 -
+2025-11-17 17:30:00,137 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:00] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:30:00,140 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:00] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 17:30:02,581 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:02] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 17:30:02,622 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:02] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:30:08,068 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:08] "GET / HTTP/1.1" 200 -
+2025-11-17 17:30:08,096 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:30:08,099 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:08] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 17:30:10,354 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:10] "[33mGET /login/patient HTTP/1.1[0m" 404 -
+2025-11-17 17:30:13,618 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:13] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 17:30:13,648 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:13] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 17:30:24,393 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:24] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-11-17 17:30:54,567 - INFO - 127.0.0.1 - - [17/Nov/2025 17:30:54] "GET / HTTP/1.1" 200 -
+2025-11-17 18:34:00,040 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 18:34:00,538 - INFO -  * Restarting with stat
+2025-11-17 18:34:01,774 - WARNING -  * Debugger is active!
+2025-11-17 18:34:01,780 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 18:34:10,943 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 18:34:11,077 - INFO -  * Restarting with stat
+2025-11-17 18:34:11,797 - WARNING -  * Debugger is active!
+2025-11-17 18:34:11,800 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 18:34:31,234 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 18:34:31,374 - INFO -  * Restarting with stat
+2025-11-17 18:34:32,065 - WARNING -  * Debugger is active!
+2025-11-17 18:34:32,068 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 18:56:56,785 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-17 18:56:57,313 - INFO -  * Restarting with stat
+2025-11-17 19:11:43,666 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-17 19:11:43,682 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-17 19:11:43,684 - INFO -  * Restarting with stat
+2025-11-17 19:11:44,400 - WARNING -  * Debugger is active!
+2025-11-17 19:11:44,423 - INFO -  * Debugger PIN: 787-300-090
+2025-11-17 19:11:48,501 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:48] "GET / HTTP/1.1" 200 -
+2025-11-17 19:11:48,619 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:48] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:11:48,620 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:11:50,825 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:50] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 19:11:50,890 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:50] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:11:53,734 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:53] "GET / HTTP/1.1" 200 -
+2025-11-17 19:11:53,765 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:53] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:11:53,765 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:53] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:11:55,066 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:55] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 19:11:55,099 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:55] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:11:57,272 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:57] "GET / HTTP/1.1" 200 -
+2025-11-17 19:11:57,307 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:57] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:11:57,309 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:57] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:11:58,818 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:58] "GET /login/patient HTTP/1.1" 200 -
+2025-11-17 19:11:58,860 - INFO - 127.0.0.1 - - [17/Nov/2025 19:11:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:05,158 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:05] "GET / HTTP/1.1" 200 -
+2025-11-17 19:12:05,200 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:05,205 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:05] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:12:06,581 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:06] "GET /login/patient HTTP/1.1" 200 -
+2025-11-17 19:12:06,619 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:06] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:09,099 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:09] "GET /regester HTTP/1.1" 200 -
+2025-11-17 19:12:09,137 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:38,730 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:38] "[32mPOST /regester HTTP/1.1[0m" 302 -
+2025-11-17 19:12:38,751 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:38] "GET /login/patient?message_type=success&message=Registration+successful.+Please+login. HTTP/1.1" 200 -
+2025-11-17 19:12:38,879 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:38] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:51,316 - ERROR - Error during patient login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 165, in login_patient
+    resp = make_response(redirect(url_for('patient_dashboard')))
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\helpers.py", line 239, in url_for
+    return current_app.url_for(
+           ~~~~~~~~~~~~~~~~~~~^
+        endpoint,
+        ^^^^^^^^^
+    ...<4 lines>...
+        **values,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\werkzeug\routing\map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'patient_dashboard'. Did you mean 'login_patient' instead?
+2025-11-17 19:12:51,330 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:51] "POST /login/patient HTTP/1.1" 200 -
+2025-11-17 19:12:51,361 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:51] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:55,261 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:55] "GET /regester HTTP/1.1" 200 -
+2025-11-17 19:12:55,293 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:55] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:12:57,998 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:57] "GET /login/patient HTTP/1.1" 200 -
+2025-11-17 19:12:58,033 - INFO - 127.0.0.1 - - [17/Nov/2025 19:12:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:13:02,047 - INFO - 127.0.0.1 - - [17/Nov/2025 19:13:02] "GET / HTTP/1.1" 200 -
+2025-11-17 19:13:02,085 - INFO - 127.0.0.1 - - [17/Nov/2025 19:13:02] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:13:02,085 - INFO - 127.0.0.1 - - [17/Nov/2025 19:13:02] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:55:18,167 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:18] "GET /login/admin HTTP/1.1" 200 -
+2025-11-17 19:55:18,355 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:18] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:55:39,184 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:39] "GET / HTTP/1.1" 200 -
+2025-11-17 19:55:39,260 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:39] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:55:39,264 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:39] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:55:40,841 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:40] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-17 19:55:40,919 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:40] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:55:47,136 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:47] "GET / HTTP/1.1" 200 -
+2025-11-17 19:55:47,201 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:47] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:55:47,207 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:47] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-17 19:55:49,766 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:49] "GET /login/patient HTTP/1.1" 200 -
+2025-11-17 19:55:49,847 - INFO - 127.0.0.1 - - [17/Nov/2025 19:55:49] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:56:07,381 - INFO - 127.0.0.1 - - [17/Nov/2025 19:56:07] "GET /regester HTTP/1.1" 200 -
+2025-11-17 19:56:07,441 - INFO - 127.0.0.1 - - [17/Nov/2025 19:56:07] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:56:47,157 - INFO - 127.0.0.1 - - [17/Nov/2025 19:56:47] "POST /regester HTTP/1.1" 200 -
+2025-11-17 19:56:47,214 - INFO - 127.0.0.1 - - [17/Nov/2025 19:56:47] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:57:05,353 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:05] "POST /regester HTTP/1.1" 200 -
+2025-11-17 19:57:05,397 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:57:27,792 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:27] "POST /regester HTTP/1.1" 200 -
+2025-11-17 19:57:27,829 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:27] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:57:48,741 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:48] "POST /regester HTTP/1.1" 200 -
+2025-11-17 19:57:48,786 - INFO - 127.0.0.1 - - [17/Nov/2025 19:57:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:58:16,969 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:16] "[32mPOST /regester HTTP/1.1[0m" 302 -
+2025-11-17 19:58:16,983 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:16] "GET /login/patient?message_type=success&message=Registration+successful.+Please+login. HTTP/1.1" 200 -
+2025-11-17 19:58:17,105 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:17] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:58:26,528 - ERROR - Error during patient login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 165, in login_patient
+    resp = make_response(redirect(url_for('patient_dashboard')))
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\helpers.py", line 239, in url_for
+    return current_app.url_for(
+           ~~~~~~~~~~~~~~~~~~~^
+        endpoint,
+        ^^^^^^^^^
+    ...<4 lines>...
+        **values,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\werkzeug\routing\map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'patient_dashboard'. Did you mean 'login_patient' instead?
+2025-11-17 19:58:26,551 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:26] "POST /login/patient HTTP/1.1" 200 -
+2025-11-17 19:58:26,635 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:26] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-17 19:58:34,027 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:34] "GET /regester HTTP/1.1" 200 -
+2025-11-17 19:58:34,081 - INFO - 127.0.0.1 - - [17/Nov/2025 19:58:34] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -

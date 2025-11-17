@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Login - HOSPITIUM{% endblock %}
+
+
+{% block content %}
+<div class="container">
+	<div class="row justify-content-center align-items-center min-vh-100">
+		<div class="col-md-5">
+			<div class="card shadow-lg border-success">
+				<div class="card-body p-5">
+					<h3 class="card-title text-center mb-2 text-success">Doctor Login</h3>
+					<p class="text-center text-muted mb-4">Access your appointments and patient records</p>
+					
+					{% if error %}
+					<div class="alert alert-danger alert-dismissible fade show" role="alert">
+						{{ error }}
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					</div>
+					{% endif %}
+
+					<form method="POST" action="{{ url_for('doctor_login') }}">
+						<div class="mb-3">
+							<label for="email" class="form-label">Email Address</label>
+							<input type="email" class="form-control" id="email" name="email" required autofocus>
+							<small class="text-muted">Your registered email address</small>
+						</div>
+
+						<div class="mb-3">
+							<label for="password" class="form-label">Password</label>
+							<input type="password" class="form-control" id="password" name="password" required>
+						</div>
+
+						<div class="d-grid gap-2 mb-3">
+							<button type="submit" class="btn btn-success btn-lg">Login</button>
+						</div>
+
+						<div class="alert alert-info" role="alert">
+							<strong>Note:</strong> Doctors cannot register themselves. Please ask your hospital administrator to add your profile.
+						</div>
+
+						<p class="text-center"><a href="/">Back to Home</a></p>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

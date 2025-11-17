@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{ block title %} HOSPITIUM | Hospital Management System 
+
+
+{% block navlink%}
+{% if log_in %}
+    {% if role == 'admin' %}
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-item-link me-3 fw-light">Dashboard</a>
+    <a href="{{ url_for('doctor_management') }}" class="nav-item-link me-3 fw-light">Doctors Management</a>
+    {% elif role == 'doctor' %}
+    <a href="{{ url_for('doctor_dashboard') }}" class="nav-item-link me-3 fw-light">Dashboard</a>
+    <a href="{{ url_for('doctor_appointment') }}" class="nav-item-link me-3 fw-light">Appointment</a>
+    {% else %}
+    <a href="{{ url_for('patient_dashboard') }}" class="nav-item-link me-3 fw-light">Dashboard</a>
+    <a href="{{ url_for('patient_appointment') }}" class="nav-item-link me-3 fw-light">My Appointment</a>
+    {% endif %}
+    <a href="{{ url_for('logout') }}" class="text-decoration-none">
+		<button type="button" class="btn btn-primary me-2">Logout</button>
+	</a>
+{% else %}
+<a href="/login/admin" class="text-decoration-none">
+    <button type="button" class="btn btn-outline-primary me-2">Admin Login</button>
+</a>
+<a href="/login/doctor" class="text-decoration-none">
+    <button type="button" class="btn btn-outline-primary me-2">Doctor Login</button>
+</a>
+<a href="/login/patient" class="text-decoration-none">
+    <button type="button" class="btn btn-outline-primary me-2">Login</button>
+</a>
+{% endif %}
+{%endblock%}
+
+{% block content %}
+<div class="container col-xxl-8 px-4 py-5"> 
+	<section class="hero-section mb-4 pb-4">
+		<div class="row flex-lg-row-reverse align-items-center "> 
+			<div class="col-10 col-sm-8 col-lg-6"> 
+				<img src="{{ url_for('static', filename='assets/hero_image.jpg') }}" class="d-block mx-lg-auto img-fluid rounded-4" alt="Bootstrap Themes" width="700" height="500" loading="lazy">  
+			</div> 
+			<div class="col-lg-6"> 
+				<h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">
+					Find Doctor & get appointment, avoid long queue
+				</h1> 
+				<p class="lead">
+					Experience seamless hospital management with our comprehensive system. Book appointments, manage patient records, and provide better healthcare services. Designed for patients, doctors, and hospital administrators.
+				</p> 
+				<div class="d-grid gap-2 d-md-flex justify-content-md-start"> 
+					<button type="button" class="btn btn-primary btn-lg px-4 me-md-2">Book</button> 
+					<button type="button" class="btn btn-outline-secondary btn-lg px-4">Register</button> 
+				</div> 
+			</div> 
+		</div> 
+	</section>
+
+    <section class="departments mt-5 pt-5">
+		<div class="container py-5">
+			<h2 class="text-center mb-5">Medical Departments</h2>
+			<div class="row g-4">
+				<div class="col-md-6 col-lg-4">
+					<div class="card text-center h-100">
+						<div class="card-header bg-primary text-white">Cardiology</div>
+						<div class="card-body">
+							<p class="card-text">Heart and cardiovascular system specialists</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card text-center h-100">
+						<div class="card-header bg-success text-white">Orthopedics</div>
+						<div class="card-body">
+							<p class="card-text">Bone and joint disorder specialists</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card text-center h-100">
+						<div class="card-header bg-info text-white">Dermatology</div>
+						<div class="card-body">
+							<p class="card-text">Skin treatment specialists</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card text-center h-100">
+						<div class="card-header bg-warning text-dark">Neurology</div>
+						<div class="card-body">
+							<p class="card-text">Nervous system disorder specialists</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card text-center h-100">
+						<div class="card-header bg-secondary text-white">General Medicine</div>
+						<div class="card-body">
+							<p class="card-text">General health and wellness specialists</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+{% endblock %}
