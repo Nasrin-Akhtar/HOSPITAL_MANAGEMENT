@@ -1,1 +1,58 @@
 {% extends 'base.html' %}
+{% block title %}Hospital Admin Dashboard{% endblock %}
+
+{% block navlink%}
+{% if role == 'admin' %}
+    <a href="{{ url_for('add_doctor') }}" class="nav-item-link me-3 fw-light">Add Doctor</a>
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-item-link me-3 fw-light">Dashboard</a>
+{% else %}
+    <a href="{{ url_for('login_patient') }}" class="nav-item-link me-3 fw-light">Login</a>
+{% endif %}
+<a href="{{ url_for('logout') }}" class="text-decoration-none">
+    <button type="button" class="btn btn-primary me-2">Logout</button>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="display-5 fw-bold">Hospital Admin Dashboard</h1>
+        <p class="lead text-muted">Quick overview of hospital operations: doctors, patients and appointments.</p>
+    </div>
+
+    <div class="row w-100 h-25">
+        <div class="col-8 m-2 shadow rounded-2 d-flex align-items-center justify-content-center" style="min-height:260px;">
+            <!-- Optional chart or hospital summary image -->
+            <img src="{{ url_for('static', filename='plots/hospital_overview.png') }}" alt="Overview" class="img-fluid w-100 p-2" onerror="this.style.display='none'">
+            <div class="p-3">
+                <h4 class="fs-5 text-secondary">Overview</h4>
+                <p class="mb-0 text-muted">Summary of hospital activity and quick metrics.</p>
+            </div>
+        </div>
+        <div class="col-3 m-2">
+            <div class="sales-div shadow rounded-2 p-4 text-center my-4">
+                <h4 class="fs-5 text-secondary">Total Doctors</h4>
+                <h2 class="fs-2">{{ total_doctors }}</h2>
+            </div>
+            <div class="sales-div shadow rounded-2 p-4 text-center my-4">
+                <h4 class="fs-5 text-secondary">Total Patients</h4>
+                <h2 class="fs-2">{{ total_patients }}</h2>
+            </div>
+            <div class="sales-div shadow rounded-2 p-4 text-center my-4">
+                <h4 class="fs-5 text-secondary">Total Appointments</h4>
+                <h2 class="fs-2">{{ total_appointments }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row w-100 h-25">
+        <div class="col-6 m-2 shadow rounded-2">
+            <img src="{{ url_for('static', filename='plots/appointments_by_day.png') }}" alt="Appointments Trend" class="img-fluid w-100 p-2 h-100" onerror="this.style.display='none'">
+        </div>
+        <div class="col-5 m-2 shadow rounded-2">
+            <img src="{{ url_for('static', filename='plots/patients_age_distribution.png') }}" alt="Patients Age" class="img-fluid w-100 p-2" onerror="this.style.display='none'">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
