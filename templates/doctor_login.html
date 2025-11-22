@@ -2,6 +2,8 @@
 
 {% block title %}Doctor Login - HOSPITIUM{% endblock %}
 
+{% block navlink%}
+{% endblock%}
 
 {% block content %}
 <div class="container">
@@ -12,9 +14,9 @@
 					<h3 class="card-title text-center mb-2 text-success">Doctor Login</h3>
 					<p class="text-center text-muted mb-4">Access your appointments and patient records</p>
 					
-					{% if error %}
+					{% if message %}
 					<div class="alert alert-danger alert-dismissible fade show" role="alert">
-						{{ error }}
+						{{ message}}
 						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					</div>
 					{% endif %}

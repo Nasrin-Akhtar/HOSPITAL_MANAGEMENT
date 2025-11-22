@@ -45,8 +45,12 @@
 					Experience seamless hospital management with our comprehensive system. Book appointments, manage patient records, and provide better healthcare services. Designed for patients, doctors, and hospital administrators.
 				</p> 
 				<div class="d-grid gap-2 d-md-flex justify-content-md-start"> 
-					<button type="button" class="btn btn-primary btn-lg px-4 me-md-2">Book</button> 
-					<button type="button" class="btn btn-outline-secondary btn-lg px-4">Register</button> 
+					<a href="{{ url_for('login_patient') }}" class="me-md-2">
+						<button type="button" class="btn btn-primary btn-lg px-4">Book</button>
+					</a>
+					<a href="{{ url_for('register_patient') }}">
+						<button type="button" class="btn btn-outline-secondary btn-lg px-4">Register</button>
+					</a>
 				</div> 
 			</div> 
 		</div> 

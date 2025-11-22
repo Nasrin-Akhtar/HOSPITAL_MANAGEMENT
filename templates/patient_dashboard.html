@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block navlink %}
+<a href="{{ url_for('patient_profile') }}" class="nav-item-link me-3">Profile</a>
+<a href="{{ url_for('logout') }}" class="text-decoration-none">
+    <button type="button" class="btn btn-primary me-2">Logout</button>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-3">Patient Dashboard</h1>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <div class="card p-4 mb-4">
+        <h4>Find Doctors</h4>
+        <form method="POST" action="{{ url_for('patient_dashboard') }}" class="d-flex">
+            <input type="text" name="query" class="form-control me-2" placeholder="Search by name or specialization..." value="{{ doctor_query or '' }}">
+            <button class="btn btn-outline-primary" type="submit" name="doctor_search">Search</button>
+        </form>
+    </div>
+
+    {% if doctor_results and doctor_results|length > 0 %}
+    <div class="mb-4">
+        <h4>Search Results</h4>
+        <div class="scrolling-wrapper d-flex gap-3">
+            {% for doctor in doctor_results %}
+            <div class="card p-3" style="min-width:380px;">
+                <h5>{{ doctor.first_name }} {{ doctor.last_name }}</h5>
+                <p class="mb-1">{{ doctor.specialization }}</p>
+                <p class="mb-1">{{ doctor.department.name if doctor.department else '' }}</p>
+                <a href="{{ url_for('patient_book_doctor', doctor_id=doctor.id) }}" class="btn btn-primary">Book Appointment</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Upcoming Appointments</h4>
+            {% if upcoming and upcoming|length > 0 %}
+            <ul class="list-group">
+                {% for appt in upcoming %}
+                <li class="list-group-item">
+                    <strong>{{ appt.appointment_date.strftime('%Y-%m-%d') }} {{ appt.appointment_time.strftime('%H:%M') }}</strong>
+                    with {{ appt.doctors.first_name }} {{ appt.doctors.last_name }}
+                    <div class="float-end">
+                        <a href="{{ url_for('patient_reschedule', appointment_id=appt.id) }}" class="btn btn-sm btn-outline-secondary">Reschedule</a>
+                        <form method="POST" action="{{ url_for('patient_cancel_appointment', appointment_id=appt.id) }}" style="display:inline;">
+                            <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="alert alert-info">No upcoming appointments</div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h4>Past Appointments</h4>
+            {% if past and past|length > 0 %}
+            <ul class="list-group">
+                {% for appt in past %}
+                <li class="list-group-item">
+                    <strong>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</strong>
+                    with {{ appt.doctors.first_name }} {{ appt.doctors.last_name }}
+                    <div class="mt-2">
+                        {% if appt.treatments %}
+                        <strong>Diagnosis:</strong> {{ appt.treatments.diagnosis }}<br>
+                        <strong>Prescription:</strong> {{ appt.treatments.prescription }}
+                        {% else %}
+                        <em>No treatment recorded</em>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="alert alert-info">No past appointments</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.scrolling-wrapper { overflow-x:auto; display:flex; }
+.scrolling-wrapper .card { flex: 0 0 auto; }
+</style>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Patient Profile{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Your Profile</h2>
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">First name</label>
+            <input class="form-control" name="first_name" value="{{ patient.first_name }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Last name</label>
+            <input class="form-control" name="last_name" value="{{ patient.last_name }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" name="email" value="{{ patient.email }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input class="form-control" name="phone" value="{{ patient.phone }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input class="form-control" name="age" value="{{ patient.age }}">
+        </div>
+        <button class="btn btn-primary" type="submit">Update</button>
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}

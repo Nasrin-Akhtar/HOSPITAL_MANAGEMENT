@@ -33,7 +33,7 @@ WILL ADD
 ### Installation
 
 ```bash
-git clone https://github.com/yourusername/HOSPITAL_MANAGEMENT.git
+git clone https://github.com/22f3002356/HOSPITAL_MANAGEMENT.git
 cd HOSPITAL_MANAGEMENT
 python -m venv venv
 source venv/bin/activate  # On Windows use `venv\Scripts\activate`
@@ -56,13 +56,5 @@ Visit `http://127.0.0.1:5000` in your browser.
 * **Frontend:** Bootstrap 5, HTML5, Jinja2
 * **Database:** SQLite 
 * **Deployment:** Render 
-
----
-
-## 📸 Screenshots
-
-| Reservation View                         | Historical Bookings                         |
-| ---------------------------------------- | ------------------------------------------- |
-| ![UI1](static/screenshots/card_view.png) | ![UI2](static/screenshots/history_view.png) |
 
 ---

@@ -15,9 +15,9 @@
 				<div class="card-body p-5">
 					<h3 class="card-title text-center mb-4">Patient Login</h3>
 					
-					{% if error %}
+					{% if message%}
 					<div class="alert alert-danger alert-dismissible fade show" role="alert">
-						{{ error }}
+						{{ message }}
 						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					</div>
 					{% endif %}

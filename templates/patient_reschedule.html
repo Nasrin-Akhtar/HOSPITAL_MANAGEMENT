@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Reschedule Appointment{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Reschedule Appointment #{{ appointment.id }}</h2>
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Select Date</label>
+            <select name="date" class="form-select">
+                {% for d in days %}
+                <option value="{{ d.isoformat() }}" {% if d = appointment.appointment_date %}selected{% endif %}>{{ d.strftime('%A %Y-%m-%d') }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Time (HH:MM)</label>
+            <input type="time" name="time" class="form-control" value="{{ appointment.appointment_time.strftime('%H:%M') if appointment.appointment_time else '' }}" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Reschedule</button>
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}

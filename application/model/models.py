@@ -44,6 +44,8 @@ class Doctor(Base):
     department = relationship("Department", back_populates="doctors")
     appointments = relationship("Appointment", back_populates="doctors",cascade="all, delete-orphan")
     treatments = relationship("Treatment", back_populates="doctors",cascade="all, delete-orphan")
+    # Availability entries for next days
+    availabilities = relationship("DoctorAvailability", back_populates="doctor", cascade="all, delete-orphan")
 
 
 class Patient(Base):
@@ -120,6 +122,21 @@ class Treatment(Base):
 
     def __repr__(self):
         return f"<Treatment(id={self.id}, appointment_id={self.appointment_id}, diagnosis={self.diagnosis[:50]}...)>"
+
+
+class DoctorAvailability(Base):
+    __tablename__ = "doctor_availabilities"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    doctor_id = Column(Integer, ForeignKey('doctors.id'), nullable=False)
+    date = Column(Date, nullable=False, index=True)
+    start_time = Column(Time, nullable=True)
+    end_time = Column(Time, nullable=True)
+    is_available = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    # Relationships
+    doctor = relationship("Doctor", back_populates="availabilities")
 
     
 

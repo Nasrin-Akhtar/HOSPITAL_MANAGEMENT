@@ -1135,3 +1135,911 @@ werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'patien
 2025-11-21 08:25:06,852 - INFO - 127.0.0.1 - - [21/Nov/2025 08:25:06] "[32mGET /logout HTTP/1.1[0m" 302 -
 2025-11-21 08:25:06,872 - INFO - 127.0.0.1 - - [21/Nov/2025 08:25:06] "GET /login/patient HTTP/1.1" 200 -
 2025-11-21 08:25:06,913 - INFO - 127.0.0.1 - - [21/Nov/2025 08:25:06] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 08:45:42,219 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-21 08:45:42,220 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-21 08:45:42,221 - INFO -  * Restarting with stat
+2025-11-21 08:45:43,373 - WARNING -  * Debugger is active!
+2025-11-21 08:45:43,400 - INFO -  * Debugger PIN: 787-300-090
+2025-11-21 08:45:56,707 - INFO - 127.0.0.1 - - [21/Nov/2025 08:45:56] "GET / HTTP/1.1" 200 -
+2025-11-21 08:45:56,927 - INFO - 127.0.0.1 - - [21/Nov/2025 08:45:56] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 08:45:56,932 - INFO - 127.0.0.1 - - [21/Nov/2025 08:45:56] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-21 08:45:58,920 - INFO - 127.0.0.1 - - [21/Nov/2025 08:45:58] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-21 08:45:59,040 - INFO - 127.0.0.1 - - [21/Nov/2025 08:45:59] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 08:46:08,476 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 91, in doctor_login
+    user = db.query('Doctor').filter(Doctor.email == email).first()
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 395, in expect
+    resolved = impl._literal_coercion(
+        element, argname=argname, **kw
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 621, in _literal_coercion
+    return self._text_coercion(element, argname, **kw)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 1140, in _text_coercion
+    raise exc.ArgumentError(
+    ...<11 lines>...
+    )
+sqlalchemy.exc.ArgumentError: Textual column expression 'Doctor' should be explicitly declared with text('Doctor'), or use column('Doctor') for more specificity
+2025-11-21 08:46:08,498 - INFO - 127.0.0.1 - - [21/Nov/2025 08:46:08] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-21 08:46:08,537 - INFO - 127.0.0.1 - - [21/Nov/2025 08:46:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 08:51:53,647 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-21 08:51:53,648 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-21 08:51:53,650 - INFO -  * Restarting with stat
+2025-11-21 08:51:54,591 - WARNING -  * Debugger is active!
+2025-11-21 08:51:54,594 - INFO -  * Debugger PIN: 787-300-090
+2025-11-21 08:52:01,428 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 91, in doctor_login
+    user = db.query('Doctor').filter(Doctor.email == email).first()
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 395, in expect
+    resolved = impl._literal_coercion(
+        element, argname=argname, **kw
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 621, in _literal_coercion
+    return self._text_coercion(element, argname, **kw)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 1140, in _text_coercion
+    raise exc.ArgumentError(
+    ...<11 lines>...
+    )
+sqlalchemy.exc.ArgumentError: Textual column expression 'Doctor' should be explicitly declared with text('Doctor'), or use column('Doctor') for more specificity
+2025-11-21 08:52:01,694 - INFO - 127.0.0.1 - - [21/Nov/2025 08:52:01] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-21 08:52:01,773 - INFO - 127.0.0.1 - - [21/Nov/2025 08:52:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 08:52:12,711 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 91, in doctor_login
+    user = db.query('Doctor').filter(Doctor.email == email).first()
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 395, in expect
+    resolved = impl._literal_coercion(
+        element, argname=argname, **kw
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 621, in _literal_coercion
+    return self._text_coercion(element, argname, **kw)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 1140, in _text_coercion
+    raise exc.ArgumentError(
+    ...<11 lines>...
+    )
+sqlalchemy.exc.ArgumentError: Textual column expression 'Doctor' should be explicitly declared with text('Doctor'), or use column('Doctor') for more specificity
+2025-11-21 08:52:12,716 - INFO - 127.0.0.1 - - [21/Nov/2025 08:52:12] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-21 08:52:12,755 - INFO - 127.0.0.1 - - [21/Nov/2025 08:52:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 22:05:01,544 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 91, in doctor_login
+    user = db.query('Doctor').filter(Doctor.email == email).first()
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 395, in expect
+    resolved = impl._literal_coercion(
+        element, argname=argname, **kw
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 621, in _literal_coercion
+    return self._text_coercion(element, argname, **kw)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 1140, in _text_coercion
+    raise exc.ArgumentError(
+    ...<11 lines>...
+    )
+sqlalchemy.exc.ArgumentError: Textual column expression 'Doctor' should be explicitly declared with text('Doctor'), or use column('Doctor') for more specificity
+2025-11-21 22:05:01,649 - INFO - 127.0.0.1 - - [21/Nov/2025 22:05:01] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-21 22:05:01,823 - INFO - 127.0.0.1 - - [21/Nov/2025 22:05:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 22:05:05,602 - INFO - 127.0.0.1 - - [21/Nov/2025 22:05:05] "GET / HTTP/1.1" 200 -
+2025-11-21 22:05:05,646 - INFO - 127.0.0.1 - - [21/Nov/2025 22:05:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-21 22:05:05,649 - INFO - 127.0.0.1 - - [21/Nov/2025 22:05:05] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-21 22:35:07,885 - INFO - 127.0.0.1 - - [21/Nov/2025 22:35:07] "GET /login/admin HTTP/1.1" 200 -
+2025-11-21 22:35:07,990 - INFO - 127.0.0.1 - - [21/Nov/2025 22:35:07] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:24:42,869 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:42] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-22 12:24:43,131 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:43] "GET /admin/page HTTP/1.1" 200 -
+2025-11-22 12:24:43,242 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:43] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:24:50,825 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:50] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 12:24:50,859 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:50] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:24:57,050 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:57] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 12:24:57,073 - INFO - 127.0.0.1 - - [22/Nov/2025 12:24:57] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:04,159 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:04] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 12:25:04,186 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:13,000 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:13] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 12:25:13,027 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:13] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:15,442 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:15] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 12:25:15,473 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:15] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:23,174 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:23] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-22 12:25:23,189 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:23] "[33mGET /static/plots/hospital_overview.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:23,198 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:23] "[33mGET /static/plots/appointments_by_day.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:23,200 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:23] "[33mGET /static/plots/patients_age_distribution.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:23,203 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:23] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:33,487 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:33] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 12:25:33,529 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:36,092 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:36] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-11-22 12:25:36,223 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:36] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-22 12:25:36,246 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:36] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-22 12:25:36,334 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:36] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=h3fU4qqbzACrMXjQlmpL HTTP/1.1" 200 -
+2025-11-22 12:25:36,342 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:36] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-22 12:25:52,062 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:52] "GET /regester HTTP/1.1" 200 -
+2025-11-22 12:25:52,096 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:52] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:25:54,347 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:54] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-11-22 12:25:54,370 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:54] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-22 12:25:54,377 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:54] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-22 12:25:54,385 - INFO - 127.0.0.1 - - [22/Nov/2025 12:25:54] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=h3fU4qqbzACrMXjQlmpL HTTP/1.1[0m" 304 -
+2025-11-22 12:26:01,481 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:01] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-22 12:26:01,518 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:01] "[33mGET /static/plots/hospital_overview.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:01,531 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:01] "[33mGET /static/plots/appointments_by_day.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:01,531 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:01] "[33mGET /static/plots/patients_age_distribution.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:01,537 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:03,495 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:03] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 12:26:03,527 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:03] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 12:26:03,587 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:03] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:09,013 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:09] "GET / HTTP/1.1" 200 -
+2025-11-22 12:26:09,106 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:09] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 12:26:09,106 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:20,044 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:20] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:26:20,093 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:20] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:26:33,135 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 91, in doctor_login
+    user = db.query('Doctor').filter(Doctor.email == email).first()
+           ~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\orm\query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 395, in expect
+    resolved = impl._literal_coercion(
+        element, argname=argname, **kw
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 621, in _literal_coercion
+    return self._text_coercion(element, argname, **kw)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py", line 1140, in _text_coercion
+    raise exc.ArgumentError(
+    ...<11 lines>...
+    )
+sqlalchemy.exc.ArgumentError: Textual column expression 'Doctor' should be explicitly declared with text('Doctor'), or use column('Doctor') for more specificity
+2025-11-22 12:26:33,141 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:33] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:26:33,178 - INFO - 127.0.0.1 - - [22/Nov/2025 12:26:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:34:08,081 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 12:34:08,951 - INFO -  * Restarting with stat
+2025-11-22 12:34:14,445 - WARNING -  * Debugger is active!
+2025-11-22 12:34:14,452 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 12:34:21,482 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 12:34:21,483 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 12:34:21,484 - INFO -  * Restarting with stat
+2025-11-22 12:34:22,548 - WARNING -  * Debugger is active!
+2025-11-22 12:34:22,551 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 12:34:46,532 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 95, in doctor_login
+    resp = make_response(redirect(url_for('doctor_dashbord')))
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\helpers.py", line 239, in url_for
+    return current_app.url_for(
+           ~~~~~~~~~~~~~~~~~~~^
+        endpoint,
+        ^^^^^^^^^
+    ...<4 lines>...
+        **values,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\werkzeug\routing\map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'doctor_dashbord'. Did you mean 'doctor_dashboard' instead?
+2025-11-22 12:34:46,849 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:46] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:34:46,926 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:46] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:34:54,005 - ERROR - Error in doctor_login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 95, in doctor_login
+    resp = make_response(redirect(url_for('doctor_dashbord')))
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\helpers.py", line 239, in url_for
+    return current_app.url_for(
+           ~~~~~~~~~~~~~~~~~~~^
+        endpoint,
+        ^^^^^^^^^
+    ...<4 lines>...
+        **values,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\werkzeug\routing\map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'doctor_dashbord'. Did you mean 'doctor_dashboard' instead?
+2025-11-22 12:34:54,009 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:54] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:34:54,044 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:54] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:34:58,772 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:58] "GET / HTTP/1.1" 200 -
+2025-11-22 12:34:58,806 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:34:58,808 - INFO - 127.0.0.1 - - [22/Nov/2025 12:34:58] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 12:35:00,448 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:00] "GET /login/admin HTTP/1.1" 200 -
+2025-11-22 12:35:00,494 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:00] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:35:40,175 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:40] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-22 12:35:40,218 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:40] "GET /admin/page HTTP/1.1" 200 -
+2025-11-22 12:35:40,261 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:40] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:35:43,830 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:43] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 12:35:43,853 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:43] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 12:35:43,896 - INFO - 127.0.0.1 - - [22/Nov/2025 12:35:43] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:38:10,445 - INFO - 127.0.0.1 - - [22/Nov/2025 12:38:10] "GET / HTTP/1.1" 200 -
+2025-11-22 12:38:10,487 - INFO - 127.0.0.1 - - [22/Nov/2025 12:38:10] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:38:10,490 - INFO - 127.0.0.1 - - [22/Nov/2025 12:38:10] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 12:38:11,994 - INFO - 127.0.0.1 - - [22/Nov/2025 12:38:11] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:38:12,033 - INFO - 127.0.0.1 - - [22/Nov/2025 12:38:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:41:04,252 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 12:41:04,460 - INFO -  * Restarting with stat
+2025-11-22 12:41:06,425 - WARNING -  * Debugger is active!
+2025-11-22 12:41:06,429 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 12:41:10,993 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:10] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:41:11,040 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:41:20,645 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:20] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 12:41:20,655 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:20] "GET /login/doctor?message_type=danger&message=wrong+password HTTP/1.1" 200 -
+2025-11-22 12:41:20,721 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:20] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:41:33,295 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:33] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 12:41:33,322 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:33] "GET /login/doctor?mesage_type=warning&message=nasrinakhtar2002@gmail.com+doesn't+exist HTTP/1.1" 200 -
+2025-11-22 12:41:33,412 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 12:41:44,022 - ERROR - Error while deleting lot: Could not build url for endpoint 'doctor_dashbord'. Did you mean 'doctor_dashboard' instead?
+2025-11-22 12:41:44,025 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:44] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 12:41:44,084 - INFO - 127.0.0.1 - - [22/Nov/2025 12:41:44] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:01:36,434 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:36] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:01:36,471 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:36] "GET /login/doctor?mesage_type=warning&message=nasrinakhtar2002@gmail.com+doesn't+exist HTTP/1.1" 200 -
+2025-11-22 18:01:36,563 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:01:48,190 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:48] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:01:48,202 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:48] "GET /login/doctor?message_type=danger&message=wrong+password HTTP/1.1" 200 -
+2025-11-22 18:01:48,249 - INFO - 127.0.0.1 - - [22/Nov/2025 18:01:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:02:12,440 - ERROR - Error while deleting lot: Could not build url for endpoint 'doctor_dashbord'. Did you mean 'doctor_dashboard' instead?
+2025-11-22 18:02:12,441 - INFO - 127.0.0.1 - - [22/Nov/2025 18:02:12] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:02:12,478 - INFO - 127.0.0.1 - - [22/Nov/2025 18:02:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:02:45,556 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:02:45,557 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:02:45,558 - INFO -  * Restarting with stat
+2025-11-22 18:02:46,286 - WARNING -  * Debugger is active!
+2025-11-22 18:02:46,308 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:03:01,751 - ERROR - Error while deleting lot: Could not build url for endpoint 'doctor_dashbord'. Did you mean 'doctor_dashboard' instead?
+2025-11-22 18:03:01,771 - INFO - 127.0.0.1 - - [22/Nov/2025 18:03:01] "POST /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:03:01,801 - INFO - 127.0.0.1 - - [22/Nov/2025 18:03:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:04:21,080 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:04:21,312 - INFO -  * Restarting with stat
+2025-11-22 18:07:02,013 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:07:02,013 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:07:02,016 - INFO -  * Restarting with stat
+2025-11-22 18:07:02,852 - WARNING -  * Debugger is active!
+2025-11-22 18:07:02,866 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:07:11,303 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:11] "GET / HTTP/1.1" 200 -
+2025-11-22 18:07:11,364 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:11,365 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:11] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:07:13,384 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:13] "GET / HTTP/1.1" 200 -
+2025-11-22 18:07:13,414 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:13] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:13,414 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:13] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:07:15,207 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:15] "GET /login/admin HTTP/1.1" 200 -
+2025-11-22 18:07:15,247 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:15] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:28,064 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:28] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-22 18:07:28,111 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:28] "GET /admin/page HTTP/1.1" 200 -
+2025-11-22 18:07:28,163 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:28] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:34,934 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:34] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:07:34,956 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:34] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:38,818 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:38] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:07:38,847 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:38] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:07:41,797 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:41] "GET /admin/doctor/add HTTP/1.1" 200 -
+2025-11-22 18:07:41,836 - INFO - 127.0.0.1 - - [22/Nov/2025 18:07:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:00,058 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:00] "[32mPOST /admin/doctor/add HTTP/1.1[0m" 302 -
+2025-11-22 18:09:00,067 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:00] "GET /admin/page?message_type=success&message=Doctor+added+successfully HTTP/1.1" 200 -
+2025-11-22 18:09:00,102 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:00] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:02,483 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:02] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-22 18:09:02,510 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:02] "[33mGET /static/plots/hospital_overview.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:02,511 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:02] "[33mGET /static/plots/appointments_by_day.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:02,514 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:02] "[33mGET /static/plots/patients_age_distribution.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:02,520 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:02] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:06,952 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:06] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:09:06,964 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:06] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:09:06,995 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:06] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:11,330 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:11] "GET / HTTP/1.1" 200 -
+2025-11-22 18:09:11,363 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:11,364 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:11] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:09:12,717 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:12] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:09:12,749 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:09:24,983 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:24] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:09:25,001 - ERROR - Error loading doctor dashboard
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 246, in doctor_dashboard
+    return render_template('doctor_dashboard.html', appointments=appointments, availabilities=availabilities, days=days, range_type=range_type)
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\hospital_management\templates\doctor_dashboard.html", line 67, in template
+    {% for day in days if days is defined else [] %}
+    ^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of statement block', got 'else'
+2025-11-22 18:09:25,112 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:09:25,163 - ERROR - Error loading doctor dashboard
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 246, in doctor_dashboard
+    return render_template('doctor_dashboard.html', appointments=appointments, availabilities=availabilities, days=days, range_type=range_type)
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\hospital_management\templates\doctor_dashboard.html", line 67, in template
+    {% for day in days if days is defined else [] %}
+    ^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: expected token 'end of statement block', got 'else'
+2025-11-22 18:09:25,222 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "[35m[1mGET /doctor/dashboard HTTP/1.1[0m" 500 -
+2025-11-22 18:09:25,225 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "[35m[1mGET /doctor/dashboard HTTP/1.1[0m" 500 -
+2025-11-22 18:09:25,427 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "GET /doctor/dashboard?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-11-22 18:09:25,427 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "GET /doctor/dashboard?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-11-22 18:09:25,465 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "GET /doctor/dashboard?__debugger__=yes&cmd=resource&f=console.png&s=FsJKaT3OZf8d2KQoy6Be HTTP/1.1" 200 -
+2025-11-22 18:09:25,483 - INFO - 127.0.0.1 - - [22/Nov/2025 18:09:25] "GET /doctor/dashboard?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-22 18:11:56,536 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:11:56,536 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:11:56,538 - INFO -  * Restarting with stat
+2025-11-22 18:11:57,318 - WARNING -  * Debugger is active!
+2025-11-22 18:11:57,320 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:12:03,099 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:03] "[32mGET /doctor/dashboard HTTP/1.1[0m" 302 -
+2025-11-22 18:12:03,119 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:03] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:12:03,155 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:03] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:12:16,392 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:16] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:12:16,420 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:16] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:12:16,461 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:16] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:12:46,636 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:46] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 18:12:46,674 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:46] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:12:50,317 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:50] "GET /doctor/dashboard?range=day HTTP/1.1" 200 -
+2025-11-22 18:12:50,350 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:50] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:12:51,504 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:51] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 18:12:51,537 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:51] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:12:53,039 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:53] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:12:53,082 - INFO - 127.0.0.1 - - [22/Nov/2025 18:12:53] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:13:35,866 - ERROR - Error managing availability
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 367, in doctor_availability
+    start_time=datetime.fromisoformat(start_time).time() if start_time else None,
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+ValueError: Invalid isoformat string: '19:00'
+2025-11-22 18:13:35,868 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:35] "POST /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:13:35,896 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:35] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:13:41,134 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:41] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:13:41,164 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:13:42,622 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:42] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:13:42,661 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:42] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:13:45,882 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:45] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:13:45,912 - INFO - 127.0.0.1 - - [22/Nov/2025 18:13:45] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:14:24,413 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:24] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 18:14:24,452 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:24] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:14:25,596 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:25] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:14:25,634 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:25] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:14:30,609 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:30] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:14:30,668 - INFO - 127.0.0.1 - - [22/Nov/2025 18:14:30] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:16:09,880 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:09] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:16:09,892 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:09] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:16:09,923 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:16:14,394 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:14] "GET /regester HTTP/1.1" 200 -
+2025-11-22 18:16:14,423 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:14] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:16:36,802 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:36] "POST /regester HTTP/1.1" 200 -
+2025-11-22 18:16:36,833 - INFO - 127.0.0.1 - - [22/Nov/2025 18:16:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:17:11,718 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:11] "POST /regester HTTP/1.1" 200 -
+2025-11-22 18:17:11,749 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:17:42,307 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:42] "[32mPOST /regester HTTP/1.1[0m" 302 -
+2025-11-22 18:17:42,330 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:42] "GET /login/patient?message_type=success&message=Registration+successful.+Please+login. HTTP/1.1" 200 -
+2025-11-22 18:17:42,374 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:42] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:17:57,777 - ERROR - Error during patient login
+Traceback (most recent call last):
+  File "D:\hospital_management\application\controller\controller.py", line 167, in login_patient
+    resp = make_response(redirect(url_for('patient_dashboard')))
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\helpers.py", line 239, in url_for
+    return current_app.url_for(
+           ~~~~~~~~~~~~~~~~~~~^
+        endpoint,
+        ^^^^^^^^^
+    ...<4 lines>...
+        **values,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\hospital_management\.venv\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "D:\hospital_management\.venv\Lib\site-packages\werkzeug\routing\map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'patient_dashboard'. Did you mean 'admin_dashboard' instead?
+2025-11-22 18:17:57,899 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:57] "POST /login/patient HTTP/1.1" 200 -
+2025-11-22 18:17:57,932 - INFO - 127.0.0.1 - - [22/Nov/2025 18:17:57] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:18:04,828 - INFO - 127.0.0.1 - - [22/Nov/2025 18:18:04] "GET /regester HTTP/1.1" 200 -
+2025-11-22 18:18:04,863 - INFO - 127.0.0.1 - - [22/Nov/2025 18:18:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:18:06,099 - INFO - 127.0.0.1 - - [22/Nov/2025 18:18:06] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:18:06,136 - INFO - 127.0.0.1 - - [22/Nov/2025 18:18:06] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:22:33,875 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:22:34,049 - INFO -  * Restarting with stat
+2025-11-22 18:22:35,698 - WARNING -  * Debugger is active!
+2025-11-22 18:22:35,701 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:23:11,316 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:23:11,509 - INFO -  * Restarting with stat
+2025-11-22 18:23:12,475 - WARNING -  * Debugger is active!
+2025-11-22 18:23:12,477 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:24:56,187 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:24:56,334 - INFO -  * Restarting with stat
+2025-11-22 18:24:57,345 - WARNING -  * Debugger is active!
+2025-11-22 18:24:57,348 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:26:06,263 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:26:06,263 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:26:06,264 - INFO -  * Restarting with stat
+2025-11-22 18:26:06,988 - WARNING -  * Debugger is active!
+2025-11-22 18:26:06,990 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:26:11,898 - INFO - 127.0.0.1 - - [22/Nov/2025 18:26:11] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:26:11,939 - INFO - 127.0.0.1 - - [22/Nov/2025 18:26:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:26:27,663 - INFO - 127.0.0.1 - - [22/Nov/2025 18:26:27] "POST /login/patient HTTP/1.1" 200 -
+2025-11-22 18:26:27,692 - INFO - 127.0.0.1 - - [22/Nov/2025 18:26:27] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:29:20,751 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:29:20,890 - INFO -  * Restarting with stat
+2025-11-22 18:29:21,989 - WARNING -  * Debugger is active!
+2025-11-22 18:29:21,991 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:29:22,012 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:29:22,142 - INFO -  * Restarting with stat
+2025-11-22 18:29:23,090 - WARNING -  * Debugger is active!
+2025-11-22 18:29:23,092 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:31:43,518 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:31:43,519 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:31:43,520 - INFO -  * Restarting with stat
+2025-11-22 18:31:44,238 - WARNING -  * Debugger is active!
+2025-11-22 18:31:44,241 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:31:48,794 - INFO - 127.0.0.1 - - [22/Nov/2025 18:31:48] "GET / HTTP/1.1" 200 -
+2025-11-22 18:31:48,824 - INFO - 127.0.0.1 - - [22/Nov/2025 18:31:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:31:48,831 - INFO - 127.0.0.1 - - [22/Nov/2025 18:31:48] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:31:50,124 - INFO - 127.0.0.1 - - [22/Nov/2025 18:31:50] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:31:50,156 - INFO - 127.0.0.1 - - [22/Nov/2025 18:31:50] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:32:03,049 - INFO - 127.0.0.1 - - [22/Nov/2025 18:32:03] "POST /login/patient HTTP/1.1" 200 -
+2025-11-22 18:32:03,079 - INFO - 127.0.0.1 - - [22/Nov/2025 18:32:03] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:40:06,478 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:06] "POST /login/patient HTTP/1.1" 200 -
+2025-11-22 18:40:06,520 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:06] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:40:22,637 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:22] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 18:40:22,838 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:22] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:40:22,891 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:22] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:40:32,168 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:32] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:40:32,196 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:32] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:40:35,278 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:35] "GET /patient/doctor/1/book HTTP/1.1" 200 -
+2025-11-22 18:40:35,317 - INFO - 127.0.0.1 - - [22/Nov/2025 18:40:35] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:41:00,706 - INFO - 127.0.0.1 - - [22/Nov/2025 18:41:00] "[35m[1mPOST /patient/doctor/1/book HTTP/1.1[0m" 500 -
+2025-11-22 18:41:00,817 - INFO - 127.0.0.1 - - [22/Nov/2025 18:41:00] "GET /patient/doctor/1/book?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-11-22 18:41:00,817 - INFO - 127.0.0.1 - - [22/Nov/2025 18:41:00] "GET /patient/doctor/1/book?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-11-22 18:41:00,834 - INFO - 127.0.0.1 - - [22/Nov/2025 18:41:00] "GET /patient/doctor/1/book?__debugger__=yes&cmd=resource&f=console.png&s=ZWcpw0rHC27Ii1yRZ3HF HTTP/1.1" 200 -
+2025-11-22 18:41:00,841 - INFO - 127.0.0.1 - - [22/Nov/2025 18:41:00] "GET /patient/doctor/1/book?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-22 18:43:18,341 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:43:19,308 - INFO -  * Restarting with stat
+2025-11-22 18:43:22,354 - WARNING -  * Debugger is active!
+2025-11-22 18:43:22,360 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:43:25,492 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:43:25,761 - INFO -  * Restarting with stat
+2025-11-22 18:45:25,269 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:45:25,269 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:45:25,271 - INFO -  * Restarting with stat
+2025-11-22 18:45:26,035 - WARNING -  * Debugger is active!
+2025-11-22 18:45:26,038 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:45:31,686 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:31] "[32mPOST /patient/doctor/1/book HTTP/1.1[0m" 302 -
+2025-11-22 18:45:31,707 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:31] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:45:31,752 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:31] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:45:44,106 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:44] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 18:45:44,127 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:44] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:45:44,174 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:44] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:45:51,181 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:51] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:45:51,207 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:51] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:45:53,241 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:53] "GET /patient/doctor/1/book HTTP/1.1" 200 -
+2025-11-22 18:45:53,272 - INFO - 127.0.0.1 - - [22/Nov/2025 18:45:53] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:46:16,463 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:16] "POST /patient/doctor/1/book HTTP/1.1" 200 -
+2025-11-22 18:46:16,483 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:16] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:46:29,906 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:29] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:46:29,945 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:29] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:46:36,504 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:36] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:46:36,529 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:46:39,049 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:39] "GET /patient/doctor/2/book HTTP/1.1" 200 -
+2025-11-22 18:46:39,079 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:39] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:46:59,619 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:59] "POST /patient/doctor/2/book HTTP/1.1" 200 -
+2025-11-22 18:46:59,650 - INFO - 127.0.0.1 - - [22/Nov/2025 18:46:59] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:47:02,662 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:02] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:47:02,692 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:02] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:47:05,395 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:05] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:47:05,424 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:47:15,227 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:15] "[32mPOST /patient/profile HTTP/1.1[0m" 302 -
+2025-11-22 18:47:15,252 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:15] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:47:15,284 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:15] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:47:17,887 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:17] "[32mPOST /patient/profile HTTP/1.1[0m" 302 -
+2025-11-22 18:47:17,894 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:17] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:47:17,917 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:17] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:47:20,439 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:20] "[32mPOST /patient/profile HTTP/1.1[0m" 302 -
+2025-11-22 18:47:20,448 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:20] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:47:20,472 - INFO - 127.0.0.1 - - [22/Nov/2025 18:47:20] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:48:21,696 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 18:48:21,877 - INFO -  * Restarting with stat
+2025-11-22 18:49:38,316 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 18:49:38,317 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 18:49:38,318 - INFO -  * Restarting with stat
+2025-11-22 18:49:39,052 - WARNING -  * Debugger is active!
+2025-11-22 18:49:39,055 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 18:49:41,692 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:41] "[32mGET /patient/profile HTTP/1.1[0m" 302 -
+2025-11-22 18:49:41,719 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:41] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:49:41,749 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:49:57,259 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:57] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 18:49:57,281 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:57] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:49:57,321 - INFO - 127.0.0.1 - - [22/Nov/2025 18:49:57] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:00,725 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:00] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:50:00,757 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:00] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:04,518 - INFO - Patient 4 profile updated
+2025-11-22 18:50:04,519 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:04] "[32mPOST /patient/profile HTTP/1.1[0m" 302 -
+2025-11-22 18:50:04,529 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:04] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:50:04,558 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:07,022 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:07] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:50:07,057 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:07] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:16,122 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:16] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:50:16,129 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:16] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:50:16,168 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:16] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:18,072 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:18] "GET / HTTP/1.1" 200 -
+2025-11-22 18:50:18,111 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:18] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:18,115 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:18] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:50:18,990 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:18] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:50:19,022 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:19] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:31,651 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:31] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:50:31,686 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:31] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:50:31,726 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:31] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:50:36,457 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:36] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:50:36,490 - INFO - 127.0.0.1 - - [22/Nov/2025 18:50:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:51:19,838 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:19] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-22 18:51:19,856 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:19] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:51:19,885 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:19] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:51:21,379 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:21] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-22 18:51:21,387 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:21] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:51:21,411 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:21] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:51:32,747 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:32] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:51:32,781 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:32] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:51:40,823 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:40] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 18:51:40,870 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:40] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:51:42,998 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:42] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:51:43,009 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:43] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:51:43,059 - INFO - 127.0.0.1 - - [22/Nov/2025 18:51:43] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:14,972 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:14] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 18:52:14,979 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:14] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:52:15,012 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:15] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:22,072 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:22] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:52:22,105 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:22] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:23,462 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:23] "GET /patient/doctor/2/book HTTP/1.1" 200 -
+2025-11-22 18:52:23,486 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:23] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:43,703 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:43] "[32mPOST /patient/doctor/2/book HTTP/1.1[0m" 302 -
+2025-11-22 18:52:43,729 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:43] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:52:43,769 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:43] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:54,018 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:54] "[32mPOST /patient/appointment/1/cancel HTTP/1.1[0m" 302 -
+2025-11-22 18:52:54,036 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:54] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:52:54,079 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:54] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:52:59,777 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:59] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:52:59,807 - INFO - 127.0.0.1 - - [22/Nov/2025 18:52:59] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:04,183 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:04] "GET /patient/doctor/2/book HTTP/1.1" 200 -
+2025-11-22 18:53:04,219 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:37,082 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:37] "[32mPOST /patient/doctor/2/book HTTP/1.1[0m" 302 -
+2025-11-22 18:53:37,096 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:37] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:53:37,141 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:37] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:42,053 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:42] "GET /patient/profile HTTP/1.1" 200 -
+2025-11-22 18:53:42,086 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:42] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:45,428 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:45] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 18:53:45,463 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:45] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:49,466 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:49] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:53:49,475 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:49] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:53:49,510 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:49] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:58,175 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:58] "GET / HTTP/1.1" 200 -
+2025-11-22 18:53:58,211 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:53:58,212 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:58] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:53:59,263 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:59] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 18:53:59,297 - INFO - 127.0.0.1 - - [22/Nov/2025 18:53:59] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:54:14,138 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:14] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 18:54:14,152 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:14] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:54:14,193 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:14] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:54:21,351 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "[32mPOST /doctor/appointment/1/status HTTP/1.1[0m" 302 -
+2025-11-22 18:54:21,606 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "[35m[1mPOST /doctor/appointment/1/status HTTP/1.1[0m" 500 -
+2025-11-22 18:54:21,737 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "GET /doctor/appointment/1/status?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-11-22 18:54:21,737 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "GET /doctor/appointment/1/status?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-11-22 18:54:21,770 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "GET /doctor/appointment/1/status?__debugger__=yes&cmd=resource&f=console.png&s=Xiz408NFxG14UpmieUud HTTP/1.1" 200 -
+2025-11-22 18:54:21,786 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:21] "GET /doctor/appointment/1/status?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-22 18:54:25,939 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:25] "[32mPOST /doctor/appointment/2/status HTTP/1.1[0m" 302 -
+2025-11-22 18:54:25,956 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:25] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:54:25,994 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:25] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:54:31,985 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:31] "[32mPOST /doctor/appointment/2/status HTTP/1.1[0m" 302 -
+2025-11-22 18:54:31,998 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:31] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:54:32,029 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:32] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:54:35,940 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:35] "GET /doctor/appointment/2/treatment HTTP/1.1" 200 -
+2025-11-22 18:54:35,974 - INFO - 127.0.0.1 - - [22/Nov/2025 18:54:35] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:55:33,758 - INFO - 127.0.0.1 - - [22/Nov/2025 18:55:33] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:55:33,899 - INFO - 127.0.0.1 - - [22/Nov/2025 18:55:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:55:41,198 - INFO - 127.0.0.1 - - [22/Nov/2025 18:55:41] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:55:41,235 - INFO - 127.0.0.1 - - [22/Nov/2025 18:55:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:56:08,613 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:08] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-22 18:56:08,628 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:08] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 18:56:08,665 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:56:13,346 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:13] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 18:56:13,379 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:13] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:56:58,744 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:58] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 18:56:58,776 - INFO - 127.0.0.1 - - [22/Nov/2025 18:56:58] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:58:02,148 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:02] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 18:58:02,156 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:02] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 18:58:02,196 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:02] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:58:04,029 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:04] "GET / HTTP/1.1" 200 -
+2025-11-22 18:58:04,066 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:04] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:58:04,067 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:04] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 18:58:29,321 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:29] "GET /login/admin HTTP/1.1" 200 -
+2025-11-22 18:58:29,357 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:29] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:58:40,323 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:40] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-22 18:58:40,352 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:40] "GET /admin/page HTTP/1.1" 200 -
+2025-11-22 18:58:40,391 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:40] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:58:48,443 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:48] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:58:48,469 - INFO - 127.0.0.1 - - [22/Nov/2025 18:58:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:09,915 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:09] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:59:09,943 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:18,507 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:18] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:59:18,531 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:18] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:48,259 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:48] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 18:59:48,286 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:48] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:55,326 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:55] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-22 18:59:55,349 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:55] "[33mGET /static/plots/appointments_by_day.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:55,350 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:55] "[33mGET /static/plots/hospital_overview.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:55,353 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:55] "[33mGET /static/plots/patients_age_distribution.png HTTP/1.1[0m" 404 -
+2025-11-22 18:59:55,357 - INFO - 127.0.0.1 - - [22/Nov/2025 18:59:55] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:00:01,053 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:01] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 19:00:01,063 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:01] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:00:01,095 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:01] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:00:18,933 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:18] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 19:00:18,941 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:18] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:00:18,977 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:18] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:00:31,433 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:31] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:00:31,456 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:31] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:00:34,471 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:34] "GET /patient/doctor/2/book HTTP/1.1" 200 -
+2025-11-22 19:00:34,496 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:34] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:00:52,817 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:52] "[32mPOST /patient/doctor/2/book HTTP/1.1[0m" 302 -
+2025-11-22 19:00:52,836 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:52] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:00:52,874 - INFO - 127.0.0.1 - - [22/Nov/2025 19:00:52] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:01:05,820 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:05] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 19:01:05,829 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:05] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:01:05,869 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:05] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:01:08,201 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:08] "GET / HTTP/1.1" 200 -
+2025-11-22 19:01:08,238 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:01:08,245 - INFO - 127.0.0.1 - - [22/Nov/2025 19:01:08] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 19:05:03,822 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 19:05:04,226 - INFO -  * Restarting with stat
+2025-11-22 19:05:06,243 - WARNING -  * Debugger is active!
+2025-11-22 19:05:06,246 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:06:42,312 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 19:06:42,312 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 19:06:42,313 - INFO -  * Restarting with stat
+2025-11-22 19:06:43,079 - WARNING -  * Debugger is active!
+2025-11-22 19:06:43,081 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:07:10,079 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:10] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-22 19:07:10,143 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:10] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:07:21,422 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:21] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-22 19:07:21,458 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:21] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 19:07:21,505 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:21] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:07:33,031 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:33] "GET /doctor/appointment/3/treatment HTTP/1.1" 200 -
+2025-11-22 19:07:33,081 - INFO - 127.0.0.1 - - [22/Nov/2025 19:07:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:08:11,860 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:11] "[32mPOST /doctor/appointment/3/treatment HTTP/1.1[0m" 302 -
+2025-11-22 19:08:11,877 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:11] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 19:08:11,922 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:11] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:08:25,503 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:25] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-22 19:08:25,535 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:25] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:08:31,939 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:31] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 19:08:31,980 - INFO - 127.0.0.1 - - [22/Nov/2025 19:08:31] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:09:08,020 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:08] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-22 19:09:08,038 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:08] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-22 19:09:08,068 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:09:15,765 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:15] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-22 19:09:15,806 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:15] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:09:20,426 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:20] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 19:09:20,436 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:20] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:09:20,480 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:20] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:09:40,837 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:40] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 19:09:40,862 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:40] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:09:40,905 - INFO - 127.0.0.1 - - [22/Nov/2025 19:09:40] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:11:14,898 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 19:11:15,070 - INFO -  * Restarting with stat
+2025-11-22 19:11:16,686 - WARNING -  * Debugger is active!
+2025-11-22 19:11:16,688 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:11:53,315 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-22 19:11:53,461 - INFO -  * Restarting with stat
+2025-11-22 19:11:54,365 - WARNING -  * Debugger is active!
+2025-11-22 19:11:54,369 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:12:00,527 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 19:12:00,527 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 19:12:00,528 - INFO -  * Restarting with stat
+2025-11-22 19:12:01,297 - WARNING -  * Debugger is active!
+2025-11-22 19:12:01,299 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:12:09,554 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:09] "[32mGET /patient/dashboard HTTP/1.1[0m" 302 -
+2025-11-22 19:12:09,570 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:09] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:12:09,617 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:12:09,665 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:09] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:12:09,696 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:09] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:12:24,059 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:24] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 19:12:24,159 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:24] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:12:24,184 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:24] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-22 19:12:24,198 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:24] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-22 19:12:24,248 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:24] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:12:31,918 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:31] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 19:12:31,929 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:31] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:12:31,964 - INFO - 127.0.0.1 - - [22/Nov/2025 19:12:31] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:13:33,076 - INFO - 127.0.0.1 - - [22/Nov/2025 19:13:33] "GET / HTTP/1.1" 200 -
+2025-11-22 19:13:33,077 - INFO - 127.0.0.1 - - [22/Nov/2025 19:13:33] "GET / HTTP/1.1" 200 -
+2025-11-22 19:13:33,123 - INFO - 127.0.0.1 - - [22/Nov/2025 19:13:33] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:13:33,126 - INFO - 127.0.0.1 - - [22/Nov/2025 19:13:33] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 19:26:09,440 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-22 19:26:09,440 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-22 19:26:09,441 - INFO -  * Restarting with stat
+2025-11-22 19:26:10,179 - WARNING -  * Debugger is active!
+2025-11-22 19:26:10,182 - INFO -  * Debugger PIN: 787-300-090
+2025-11-22 19:26:21,418 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:21] "GET / HTTP/1.1" 200 -
+2025-11-22 19:26:21,475 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:21] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:21,477 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:21] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 19:26:24,080 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:24] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:26:24,123 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:24] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:27,566 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:27] "GET / HTTP/1.1" 200 -
+2025-11-22 19:26:27,601 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:27] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:27,601 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:27] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 19:26:28,586 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:28] "GET /regester HTTP/1.1" 200 -
+2025-11-22 19:26:28,618 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:28] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:32,199 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:32] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:26:32,241 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:32] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:36,820 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:36] "GET / HTTP/1.1" 200 -
+2025-11-22 19:26:36,870 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:36] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:26:36,873 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:36] "[33mGET /static/assets/hero_image.jpg HTTP/1.1[0m" 404 -
+2025-11-22 19:26:57,316 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:57] "GET /login/admin HTTP/1.1" 200 -
+2025-11-22 19:26:57,356 - INFO - 127.0.0.1 - - [22/Nov/2025 19:26:57] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:28:12,015 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:12] "GET /login/admin HTTP/1.1" 200 -
+2025-11-22 19:28:12,040 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:12] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:28:27,484 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:27] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-22 19:28:27,645 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:27] "GET /admin/page HTTP/1.1" 200 -
+2025-11-22 19:28:27,690 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:27] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:28:34,605 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:34] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 19:28:34,634 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:34] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:28:42,266 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:42] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 19:28:42,289 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:42] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:28:56,038 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:56] "POST /admin/page HTTP/1.1" 200 -
+2025-11-22 19:28:56,064 - INFO - 127.0.0.1 - - [22/Nov/2025 19:28:56] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:29:08,515 - INFO - 127.0.0.1 - - [22/Nov/2025 19:29:08] "GET /admin/doctor/add HTTP/1.1" 200 -
+2025-11-22 19:29:08,556 - INFO - 127.0.0.1 - - [22/Nov/2025 19:29:08] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:28,447 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:28] "[32mPOST /admin/doctor/add HTTP/1.1[0m" 302 -
+2025-11-22 19:30:28,466 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:28] "GET /admin/page?message_type=success&message=Doctor+added+successfully HTTP/1.1" 200 -
+2025-11-22 19:30:28,513 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:28] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:32,034 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:32] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-22 19:30:32,057 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:32] "[33mGET /static/plots/hospital_overview.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:32,065 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:32] "[33mGET /static/plots/appointments_by_day.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:32,068 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:32] "[33mGET /static/plots/patients_age_distribution.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:32,072 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:32] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
+2025-11-22 19:30:41,015 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:41] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-22 19:30:41,023 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:41] "GET /login/patient HTTP/1.1" 200 -
+2025-11-22 19:30:41,096 - INFO - 127.0.0.1 - - [22/Nov/2025 19:30:41] "[33mGET /static/assets/logo.png HTTP/1.1[0m" 404 -
