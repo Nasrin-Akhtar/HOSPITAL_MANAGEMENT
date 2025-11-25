@@ -3,31 +3,59 @@
 {% block content %}
 
 <div class="container py-4">
-    <h2>Book with Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+    <h2>Book with  {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+    <p class="text-muted">
+        <strong>Specialization:</strong> {{ doctor.specialization }} | 
+        <strong>Department:</strong> {{ doctor.department.name if doctor.department else 'N/A' }} | 
+        <strong>Consultation Fees:</strong> ₹{{ doctor.fees if doctor.fees else '0' }}
+    </p>
 
     {% if error %}
     <div class="alert alert-danger">{{ error }}</div>
     {% endif %}
 
-    <form method="POST">
+    <!-- Calendar-style date picker (HTML5 input) -->
+    <form method="get" class="mb-3">
+        <label class="form-label">Select Date</label>
+        {% set selected_date = (selected_date if selected_date is defined else (request.args.get('date') or (days[0].isoformat() if days else ''))) %}
+        <input type="date" name="date" class="form-control" value="{{ selected_date }}" {% if days %}min="{{ days[0].isoformat() }}" max="{{ days[-1].isoformat() }}"{% endif %} required>
+        <button type="submit" class="btn btn-primary mt-2">Choose Date</button>
+    </form>
+
+    <!-- Booking form: each time slot is a submit button (no JS). Clicking a slot posts date+time. -->
+    <form method="post">
+        <input type="hidden" name="date" value="{{ selected_date }}">
+        <input type="hidden" name="reschedule_id" value="{{ request.args.get('reschedule_id','') }}">
         <div class="mb-3">
-            <label class="form-label">Select Date</label>
-            <select name="date" class="form-select">
-                {% for d in days %}
-                <option value="{{ d.isoformat() }}">{{ d.strftime('%A %Y-%m-%d') }}{% if availabilities.get(d) and not availabilities.get(d).is_available %} (Unavailable){% endif %}</option>
-                {% endfor %}
-            </select>
+            <label class="form-label">Available Time Slots</label>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                {% set slots = slots_map.get(selected_date, []) %}
+                {% if not slots %}
+                    <div class="text-muted">No available slots for selected date.</div>
+                {% else %}
+                    {% for slot in slots %}
+                        {% if slot.booked %}
+                            <button type="button" class="btn btn-danger slot-btn" disabled>{{ slot.time }}</button>
+                        {% else %}
+                            <button type="button" class="btn btn-success slot-btn" onclick="document.getElementById('selected-time').value='{{ slot.time }}'; document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">{{ slot.time }}</button>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <input type="hidden" id="selected-time" name="time" value="">
         </div>
-        <div class="mb-3">
-            <label class="form-label">Time (HH:MM)</label>
-            <input type="time" name="time" class="form-control" required>
-        </div>
+
         <div class="mb-3">
             <label class="form-label">Reason (optional)</label>
             <textarea name="reason" class="form-control"></textarea>
         </div>
-        <button class="btn btn-primary" type="submit">Book</button>
-        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary ms-2">Back</a>
+        <button type="submit" class="btn btn-primary me-2">Book</button>
+        <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary">Back</a>
     </form>
 </div>
+<style>
+    .slot-btn { min-width: 110px; }
+</style>
 {% endblock %}
+
+ 

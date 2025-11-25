@@ -1,13 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Hospital Admin Dashboard{% endblock %}
 
-{% block navlink%}
-{% if role == 'admin' %}
-    <a href="{{ url_for('add_doctor') }}" class="nav-item-link me-3 fw-light">Add Doctor</a>
-    <a href="{{ url_for('admin_dashboard') }}" class="nav-item-link me-3 fw-light">Dashboard</a>
-{% else %}
-    <a href="{{ url_for('login_patient') }}" class="nav-item-link me-3 fw-light">Login</a>
-{% endif %}
+{% block navlink %}
+<a href="{{ url_for('add_doctor') }}" class="nav-item-link me-3 fw-light">Add Doctor</a>
+<a href="{{url_for('admin_dashboard')}}" class = "nav-item-link me-3 fw-light">Dashboard</a>
 <a href="{{ url_for('logout') }}" class="text-decoration-none">
     <button type="button" class="btn btn-primary me-2">Logout</button>
 </a>
@@ -23,7 +19,7 @@
     <div class="row w-100 h-25">
         <div class="col-8 m-2 shadow rounded-2 d-flex align-items-center justify-content-center" style="min-height:260px;">
             <!-- Optional chart or hospital summary image -->
-            <img src="{{ url_for('static', filename='plots/hospital_overview.png') }}" alt="Overview" class="img-fluid w-100 p-2" onerror="this.style.display='none'">
+            <img src="{{ url_for('static', filename='plots/hospital_overview.png') }}" alt="Overview" class="img-fluid w-50 p-2" onerror="this.style.display='none'">
             <div class="p-3">
                 <h4 class="fs-5 text-secondary">Overview</h4>
                 <p class="mb-0 text-muted">Summary of hospital activity and quick metrics.</p>

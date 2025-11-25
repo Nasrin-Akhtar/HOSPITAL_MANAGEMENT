@@ -13,7 +13,7 @@
             <label class="form-label">Select Date</label>
             <select name="date" class="form-select">
                 {% for d in days %}
-                <option value="{{ d.isoformat() }}" {% if d = appointment.appointment_date %}selected{% endif %}>{{ d.strftime('%A %Y-%m-%d') }}</option>
+                <option value="{{ d.isoformat() }}" {% if d == appointment.appointment_date %}selected{% endif %}>{{ d.strftime('%A %Y-%m-%d') }}</option>
                 {% endfor %}
             </select>
         </div>

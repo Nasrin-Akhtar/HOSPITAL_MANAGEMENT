@@ -7,6 +7,11 @@ import random###
 import secrets ##
 from sqlalchemy import or_, asc, desc
 from sqlalchemy.sql.expression import func
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from collections import OrderedDict
+
 import logging
 import os
 from sqlalchemy.exc import IllegalStateChangeError
@@ -44,7 +49,10 @@ def logout():
     session.pop('username',None)
     session.pop('role', None)
     session.pop('last_active',None)
-    return redirect(url_for('login_patient'))
+    # Clear auth cookie if present and redirect to home page
+    resp = make_response(redirect(url_for('home')))
+    resp.set_cookie('auth_token', '', expires=0)
+    return resp
 
   
 
@@ -266,27 +274,24 @@ def doctor_dashboard():
 def update_appointment_status(appointment_id):
     try:
         status = request.form.get('status')
-        # Use explicit transaction context so commit/rollback are managed safely
-        with db.begin():
-            appointment = db.query(Appointment).filter(Appointment.id == appointment_id).first()
-            if not appointment:
-                return "Appointment not found", 404
+        appointment = db.query(Appointment).filter(Appointment.id == appointment_id).first()
+        if not appointment:
+            return "Appointment not found", 404
 
-            if status == 'Completed':
-                appointment.status = AppointmentStatus.COMPLETED
-                appointment.completed_at = datetime.utcnow()
-            elif status == 'Cancelled':
-                appointment.status = AppointmentStatus.CANCELLED
-                appointment.cancelled_at = datetime.utcnow()
-            else:
-                # no state change requested
-                return redirect(request.referrer or url_for('doctor_dashboard'))
+        if status == 'Completed':
+            appointment.status = AppointmentStatus.COMPLETED
+            appointment.completed_at = datetime.utcnow()
+        elif status == 'Cancelled':
+            appointment.status = AppointmentStatus.CANCELLED
+            appointment.cancelled_at = datetime.utcnow()
+        else:
+            # no state change requested
+            return redirect(request.referrer or url_for('doctor_dashboard'))
 
-            db.add(appointment)
-
+        db.add(appointment)
+        db.commit()
         return redirect(request.referrer or url_for('doctor_dashboard'))
     except Exception:
-        # If commit was already in progress, rollback() can raise IllegalStateChangeError — handle gracefully
         try:
             db.rollback()
         except IllegalStateChangeError:
@@ -320,8 +325,7 @@ def add_treatment(appointment_id):
                 diagnosis=diagnosis,
                 prescription=prescription,
                 follow_up_notes=follow_up,
-                created_at=datetime.utcnow()
-            )
+                created_at=datetime.utcnow())
             db.add(treatment)
             # optionally mark appointment completed when treatment added
             appointment.status = AppointmentStatus.COMPLETED
@@ -417,6 +421,88 @@ def admin_dashboard():
             Appointment.appointment_date >= today
         ).count()
 
+        # Prepare plots (saved under static/plots)
+        plots_dir = os.path.join(app.root_path, 'static', 'plots')
+        try:
+            os.makedirs(plots_dir, exist_ok=True)
+        except Exception:
+            logging.exception('Could not create plots directory')
+
+        # Generate appointments by day for last 14 days
+        try:
+            days = [today - timedelta(days=i) for i in range(13, -1, -1)]
+            day_labels = [d.strftime('%Y-%m-%d') for d in days]
+            counts = OrderedDict((lbl, 0) for lbl in day_labels)
+
+            appts = db.query(Appointment).filter(Appointment.appointment_date >= days[0]).all()
+            for a in appts:
+                key = a.appointment_date.strftime('%Y-%m-%d')
+                if key in counts:
+                    counts[key] += 1
+
+            # Plot line chart
+            try:
+                plt.clf()
+                plt.plot(list(counts.keys()), list(counts.values()), marker='o')
+                plt.xticks(rotation=45)
+                plt.title('Appointments')
+                plt.tight_layout()
+                plt.grid(alpha=0.3)
+                plt.savefig(os.path.join(plots_dir, 'appointments_by_day.png'))
+                plt.close()
+            except Exception:
+                logging.exception('Failed to generate appointments_by_day plot')
+
+            # Patients age distribution
+            try:
+                ages = [p.age for p in db.query(Patient).all() if p.age is not None]
+                buckets = ['0-13', '14-20', '21-30', '31-49', '50-69', '70+']
+                bucket_counts = [0] * len(buckets)
+                for age in ages:
+                    if age <= 14:
+                        bucket_counts[0] += 1
+                    elif age <= 21:
+                        bucket_counts[1] += 1
+                    elif age <= 31:
+                        bucket_counts[2] += 1
+                    elif age <= 50:
+                        bucket_counts[3] += 1
+                    elif age <= 70:
+                        bucket_counts[4] += 1
+                    else:
+                        bucket_counts[4] += 1
+
+                plt.clf()
+                plt.bar(buckets, bucket_counts, color=['#2b8cff', '#2ecc71', '#f1c40f', '#e67e22', '#e74c3c'])
+                plt.title('Patients Age Distribution')
+                plt.tight_layout()
+                plt.savefig(os.path.join(plots_dir, 'patients_age_distribution.png'))
+                plt.close()
+            except Exception:
+                logging.exception('Failed to generate patients_age_distribution plot')
+
+            # Overview pie: appointment status distribution
+            try:
+                status_counts = {AppointmentStatus.BOOKED.value: 0, AppointmentStatus.COMPLETED.value: 0, AppointmentStatus.CANCELLED.value: 0}
+                for a in db.query(Appointment).all():
+                    status_counts[a.status.value] = status_counts.get(a.status.value, 0) + 1
+
+                plt.clf()
+                labels = list(status_counts.keys())
+                sizes = [status_counts[lbl] for lbl in labels]
+                colors = ['#3498db', '#2ecc71', '#e74c3c']
+                plt.pie(sizes, labels=labels, autopct='%1.1f%%', colors=colors, startangle=140)
+                plt.title('Appointment Status Share')
+                plt.tight_layout()
+                plt.savefig(os.path.join(plots_dir, 'hospital_overview.png'))
+                plt.close()
+            except Exception:
+                logging.exception('Failed to generate hospital_overview pie')
+
+        except Exception:
+            # matplotlib missing or other plotting error; skip plot generation
+            logging.exception('Matplotlib not available or plotting failed')
+
         return render_template('admin_dashboard.html', 
                              total_doctors=total_doctors,
                              total_patients=total_patients,
@@ -430,6 +516,13 @@ def admin_dashboard():
 @app.route('/admin/doctor/add', methods=['GET', 'POST'])
 @admin_required
 def add_doctor():
+    # Try to load departments up-front so we don't make DB calls inside exception handlers
+    try:
+        departments = db.query(Department).all()
+    except Exception:
+        logging.exception('Could not load departments')
+        departments = []
+
     if request.method == 'POST':
         try:
             first_name = request.form.get('first_name')
@@ -440,16 +533,18 @@ def add_doctor():
             registration_no = request.form.get('registration_no')
             department_id = request.form.get('department_id')
             password = request.form.get('password')
+            fees = request.form.get('fees')
             
-            if not all([first_name, last_name, email, phone, specialization, registration_no, department_id, password]):
+            
+            if not all([first_name, last_name, email, phone, specialization, registration_no, department_id, password, fees]):
                 return render_template('add_doctor.html', 
-                                     departments=db.query(Department).all(),
+                                     departments=departments,
                                      error='Please fill all fields')
             
             existing = db.query(Doctor).filter(or_(Doctor.email == email, Doctor.phone == phone, Doctor.registration_no == registration_no)).first()
             if existing:
                 return render_template('add_doctor.html',
-                                     departments=db.query(Department).all(),
+                                     departments=departments,
                                      error='Doctor with that email, phone, or registration number already exists')
             
             new_doctor = Doctor(
@@ -458,6 +553,7 @@ def add_doctor():
                 email=email,
                 phone=phone,
                 password=password,
+                fees= int(fees),
                 specialization=specialization,
                 registration_no=registration_no,
                 department_id=int(department_id),
@@ -468,13 +564,18 @@ def add_doctor():
             return redirect(url_for('admin_page', message_type='success', message='Doctor added successfully'))
         
         except Exception as e:
-            db.rollback()
+            # Safe rollback: commit may already be in progress which makes rollback illegal
+            try:
+                db.rollback()
+            except IllegalStateChangeError:
+                logging.warning('Rollback attempted during commit; state change error suppressed')
+            except Exception:
+                logging.exception('Rollback failed')
             logging.exception('Error adding doctor')
             return render_template('add_doctor.html',
-                                 departments=db.query(Department).all(),
+                                 departments=departments,
                                  error='Internal error')
-    
-    departments = db.query(Department).all()
+
     return render_template('add_doctor.html', departments=departments)
 
 
@@ -506,7 +607,9 @@ def admin_page():
                             or_(
                                 Doctor.first_name.ilike(f'%{doctor_query}%'),
                                 Doctor.last_name.ilike(f'%{doctor_query}%'),
+                                # allow searching by department name as well as specialization
                                 Doctor.specialization.ilike(f'%{doctor_query}%'),
+                                Doctor.department.has(Department.name.ilike(f'%{doctor_query}%')),
                                 Doctor.registration_no.ilike(f'%{doctor_query}%'),
                                 Doctor.email.ilike(f'%{doctor_query}%'),
                                 Doctor.id == (int(doctor_query) if doctor_query.isdigit() else -1)
@@ -552,12 +655,31 @@ def admin_page():
 
 @app.route('/admin/doctor/<int:doctor_id>/remove', methods=['POST'])
 def remove_doctor(doctor_id):
-    doctor = db.query(Doctor).filter(Doctor.id == doctor_id).first()
-    if not doctor:
-        return "Doctor not found", 404
-    db.delete(doctor)
-    db.commit()
-    return redirect(request.referrer or url_for('admin_page'))
+    try:
+        doctor = db.query(Doctor).filter(Doctor.id == doctor_id).first()
+        if not doctor:
+            return "Doctor not found", 404
+
+        # Use transaction context to ensure commit/rollback handled by SQLAlchemy
+        db.delete(doctor)
+        db.commit()
+        return redirect(request.referrer or url_for('admin_page'))
+
+    except Exception:
+        # Safe rollback: commit may already be in progress which makes rollback illegal
+        try:
+            db.rollback()
+        except IllegalStateChangeError:
+            logging.warning('Rollback attempted during commit; state change error suppressed')
+        except Exception:
+            logging.exception('Rollback failed')
+        logging.exception('Error removing doctor')
+        # Pre-load departments to avoid DB calls inside error path if needed
+        try:
+            departments = db.query(Department).all()
+        except Exception:
+            departments = []
+        return render_template('admin_page.html', departments=departments, error='Internal error')
 
 
 @app.route('/patient/dashboard', methods=['GET','POST'])
@@ -580,7 +702,9 @@ def patient_dashboard():
                     or_(
                         Doctor.first_name.ilike(f'%{doctor_query}%'),
                         Doctor.last_name.ilike(f'%{doctor_query}%'),
-                        Doctor.specialization.ilike(f'%{doctor_query}%')
+                        # search by department name as well as specialization
+                        Doctor.specialization.ilike(f'%{doctor_query}%'),
+                        Doctor.department.has(Department.name.ilike(f'%{doctor_query}%'))
                     )
                 ).all()
 
@@ -615,31 +739,121 @@ def patient_book_doctor(doctor_id):
     doctor = db.query(Doctor).filter(Doctor.id == doctor_id).first()
     if not doctor:
         return "Doctor not found", 404
+    # Precompute days/availability/slots so POST error paths can re-render the page with full context
+    today = datetime.now().date()
+    days = [today + timedelta(days=i) for i in range(14)]
+    avail_list = db.query(DoctorAvailability).filter(
+        DoctorAvailability.doctor_id==doctor_id,
+        DoctorAvailability.date>=today,
+        DoctorAvailability.date<=today+timedelta(days=13)
+    ).all()
+    avail_map = {a.date: a for a in avail_list}
 
+    # Check if this page was opened for rescheduling an existing appointment (from args or form)
+    reschedule_id = request.args.get('reschedule_id') or request.form.get('reschedule_id')
+    exclude_id = None
+    if reschedule_id:
+        try:
+            exclude_id = int(reschedule_id)
+        except (ValueError, TypeError):
+            exclude_id = None
+
+    # Get all booked slots for this doctor in the next 14 days (exclude the appointment being rescheduled so its slot shows available)
+    booked_query = db.query(Appointment.appointment_date, Appointment.appointment_time).filter(
+        Appointment.doctor_id == doctor_id,
+        Appointment.appointment_date >= today,
+        Appointment.status == AppointmentStatus.BOOKED
+    )
+    if exclude_id:
+        booked_query = booked_query.filter(Appointment.id != exclude_id)
+    booked = booked_query.all()
+    booked_slots = set((b.appointment_date, b.appointment_time) for b in booked)
+
+    # Build slots_map with booked flag
+    slots_map = {}
+    for a in avail_list:
+        slot_list = []
+        try:
+            if a.is_available and a.start_time and a.end_time:
+                start_dt = datetime.combine(a.date, a.start_time)
+                end_dt = datetime.combine(a.date, a.end_time)
+                step = timedelta(minutes=30)
+                t = start_dt
+                while t <= end_dt:
+                    slot_time = t.time()
+                    is_booked = (a.date, slot_time) in booked_slots
+                    slot_list.append({'time': slot_time.strftime('%H:%M'), 'booked': is_booked})
+                    t += step
+        except Exception:
+            logging.exception('Error computing slots for availability %s', a)
+        slots_map[a.date.isoformat()] = slot_list
+
+    # allow optional reschedule flow: if reschedule_id is provided, we'll update that appointment instead of creating a new one
     if request.method == 'POST':
         date_str = request.form.get('date')
         time_str = request.form.get('time')
         reason = request.form.get('reason')
+        reschedule_id = request.form.get('reschedule_id') or request.args.get('reschedule_id')
         if not date_str or not time_str:
-            return render_template('patient_book.html', doctor=doctor, error='Please provide date and time')
+            return render_template('patient_book.html', doctor=doctor, error='Please provide date and time', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=(date_str or (days[0].isoformat() if days else '')), reschedule_id=reschedule_id)
 
         date_obj = datetime.fromisoformat(date_str).date()
-        # time_str format expected 'HH:MM' from input[type=time]
+        # time_str format expected 'HH:MM'
         time_obj = datetime.strptime(time_str, "%H:%M").time()
 
         # check availability for that date
         av = db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id==doctor_id, DoctorAvailability.date==date_obj).first()
         if not av or not av.is_available:
-            return render_template('patient_book.html', doctor=doctor, error='Doctor not available on selected date')
+            return render_template('patient_book.html', doctor=doctor, error='Doctor not available on selected date', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
         if av.start_time and av.end_time and not (av.start_time <= time_obj <= av.end_time):
-            return render_template('patient_book.html', doctor=doctor, error='Selected time outside doctor availability')
+            return render_template('patient_book.html', doctor=doctor, error='Selected time outside doctor availability', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
-        # ensure no conflicting appointment for doctor at same date/time
-        conflict = db.query(Appointment).filter(Appointment.doctor_id==doctor_id, Appointment.appointment_date==date_obj, Appointment.appointment_time==time_obj, Appointment.status != AppointmentStatus.CANCELLED).first()
+        # If rescheduling, update existing appointment (ensure patient owns it)
+        if reschedule_id:
+            try:
+                res_id = int(reschedule_id)
+            except ValueError:
+                res_id = None
+        else:
+            res_id = None
+
+        if res_id:
+            appt_to_update = db.query(Appointment).filter(Appointment.id==res_id, Appointment.patient_id==patient_id).first()
+            if not appt_to_update:
+                return render_template('patient_book.html', doctor=doctor, error='Original appointment not found', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+
+            # check conflict excluding the appointment being updated
+            conflict = db.query(Appointment).filter(
+                Appointment.doctor_id==doctor_id,
+                Appointment.appointment_date==date_obj,
+                Appointment.appointment_time==time_obj,
+                Appointment.id!=appt_to_update.id,
+                Appointment.status==AppointmentStatus.BOOKED
+            ).first()
+            if conflict:
+                return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+
+            # update fields and save
+            appt_to_update.appointment_date = date_obj
+            appt_to_update.appointment_time = time_obj
+            appt_to_update.reason = reason
+            appt_to_update.updated_at = datetime.utcnow()
+            appt_to_update.status = AppointmentStatus.BOOKED
+            db.add(appt_to_update)
+            db.commit()
+            return redirect(url_for('patient_dashboard'))
+
+        # standard new appointment flow
+        conflict = db.query(Appointment).filter(
+            Appointment.doctor_id==doctor_id,
+            Appointment.appointment_date==date_obj,
+            Appointment.appointment_time==time_obj,
+            Appointment.status==AppointmentStatus.BOOKED
+        ).first()
         if conflict:
-            return render_template('patient_book.html', doctor=doctor, error='Time slot already booked')
+            return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
-        new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason)
+        new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason, status=AppointmentStatus.BOOKED)
         db.add(new_appt)
         db.commit()
         return redirect(url_for('patient_dashboard'))
@@ -649,7 +863,46 @@ def patient_book_doctor(doctor_id):
     days = [today + timedelta(days=i) for i in range(14)]
     avail_list = db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id==doctor_id, DoctorAvailability.date>=today, DoctorAvailability.date<=today+timedelta(days=13)).all()
     avail_map = {a.date: a for a in avail_list}
-    return render_template('patient_book.html', doctor=doctor, days=days, availabilities=avail_map)
+    # Precompute 30-minute slots for each availability so template can be JS-free
+    slots_map = {}
+    # Check if this page was opened for rescheduling an existing appointment
+    reschedule_id = request.args.get('reschedule_id')
+    exclude_id = None
+    if reschedule_id:
+        try:
+            exclude_id = int(reschedule_id)
+        except ValueError:
+            exclude_id = None
+
+    # Get all booked slots for this doctor in the next 14 days (exclude the appointment being rescheduled so its slot shows available)
+    booked_query = db.query(Appointment.appointment_date, Appointment.appointment_time).filter(
+        Appointment.doctor_id == doctor_id,
+        Appointment.appointment_date >= today,
+        Appointment.status == AppointmentStatus.BOOKED
+    )
+    if exclude_id:
+        booked_query = booked_query.filter(Appointment.id != exclude_id)
+    booked = booked_query.all()
+    booked_slots = set((b.appointment_date, b.appointment_time) for b in booked)
+
+    for a in avail_list:
+        slot_list = []
+        try:
+            if a.is_available and a.start_time and a.end_time:
+                start_dt = datetime.combine(a.date, a.start_time)
+                end_dt = datetime.combine(a.date, a.end_time)
+                step = timedelta(minutes=30)
+                t = start_dt
+                while t <= end_dt:
+                    slot_time = t.time()
+                    is_booked = (a.date, slot_time) in booked_slots
+                    slot_list.append({'time': slot_time.strftime('%H:%M'), 'booked': is_booked})
+                    t += step
+        except Exception:
+            logging.exception('Error computing slots for availability %s', a)
+        slots_map[a.date.isoformat()] = slot_list
+
+    return render_template('patient_book.html', doctor=doctor, days=days, availabilities=avail_map, slots_map=slots_map)
 
 
 @app.route('/patient/appointment/<int:appointment_id>/reschedule', methods=['GET','POST'])
@@ -693,7 +946,24 @@ def patient_reschedule(appointment_id):
     days = [today + timedelta(days=i) for i in range(14)]
     avail_list = db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id==appt.doctor_id, DoctorAvailability.date>=today, DoctorAvailability.date<=today+timedelta(days=13)).all()
     avail_map = {a.date: a for a in avail_list}
-    return render_template('patient_reschedule.html', appointment=appt, days=days, availabilities=avail_map)
+    # compute slots map for reschedule page as well
+    slots_map = {}
+    for a in avail_list:
+        slots = []
+        try:
+            if a.is_available and a.start_time and a.end_time:
+                start_dt = datetime.combine(a.date, a.start_time)
+                end_dt = datetime.combine(a.date, a.end_time)
+                step = timedelta(minutes=30)
+                t = start_dt
+                while t <= end_dt:
+                    slots.append(t.time().strftime('%H:%M'))
+                    t += step
+        except Exception:
+            logging.exception('Error computing slots for availability %s', a)
+        slots_map[a.date] = slots
+
+    return render_template('patient_reschedule.html', appointment=appt, days=days, availabilities=avail_map, slots_map=slots_map)
 
 
 @app.route('/patient/appointment/<int:appointment_id>/cancel', methods=['POST'])

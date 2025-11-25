@@ -31,8 +31,9 @@
             {% for doctor in doctor_results %}
             <div class="card p-3" style="min-width:380px;">
                 <h5>{{ doctor.first_name }} {{ doctor.last_name }}</h5>
-                <p class="mb-1">{{ doctor.specialization }}</p>
-                <p class="mb-1">{{ doctor.department.name if doctor.department else '' }}</p>
+                <p class="mb-1"><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                <p class="mb-1"><strong>Department:</strong> {{ doctor.department.name if doctor.department else 'N/A' }}</p>
+                <p class="mb-1"><strong>Consultation Fees:</strong> ₹{{ doctor.fees if doctor.fees else '0' }}</p>
                 <a href="{{ url_for('patient_book_doctor', doctor_id=doctor.id) }}" class="btn btn-primary">Book Appointment</a>
             </div>
             {% endfor %}
@@ -50,7 +51,7 @@
                     <strong>{{ appt.appointment_date.strftime('%Y-%m-%d') }} {{ appt.appointment_time.strftime('%H:%M') }}</strong>
                     with {{ appt.doctors.first_name }} {{ appt.doctors.last_name }}
                     <div class="float-end">
-                        <a href="{{ url_for('patient_reschedule', appointment_id=appt.id) }}" class="btn btn-sm btn-outline-secondary">Reschedule</a>
+                            <a href="{{ url_for('patient_book_doctor', doctor_id=appt.doctors.id) }}?date={{ appt.appointment_date.isoformat() }}&reschedule_id={{ appt.id }}" class="btn btn-sm btn-outline-secondary">Reschedule</a>
                         <form method="POST" action="{{ url_for('patient_cancel_appointment', appointment_id=appt.id) }}" style="display:inline;">
                             <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
                         </form>

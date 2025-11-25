@@ -41,17 +41,30 @@
                     <td><a href="{{ url_for('patient_history', patient_id=appt.patient.id) }}">{{ appt.patient.first_name }} {{ appt.patient.last_name }}</a></td>
                     <td>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</td>
                     <td>{{ appt.appointment_time.strftime('%H:%M') if appt.appointment_time else 'N/A' }}</td>
-                    <td>{{ appt.status.value }}</td>
                     <td>
-                        <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}" style="display:inline-block;">
-                            <input type="hidden" name="status" value="Completed">
-                            <button class="btn btn-sm btn-success" type="submit">Mark Completed</button>
-                        </form>
-                        <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}" style="display:inline-block; margin-left:6px;">
-                            <input type="hidden" name="status" value="Cancelled">
-                            <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
-                        </form>
-                        <a href="{{ url_for('add_treatment', appointment_id=appt.id) }}" class="btn btn-sm btn-primary ms-2">Add Treatment</a>
+                        {% if appt.status.value == 'Completed' %}
+                            <span class="badge bg-success">Completed</span>
+                        {% elif appt.status.value == 'Cancelled' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-primary">{{ appt.status.value }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if appt.status.value == 'Booked' %}
+                            <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}" style="display:inline-block;">
+                                <input type="hidden" name="status" value="Completed">
+                                <button class="btn btn-sm btn-success" type="submit">Mark Completed</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}" style="display:inline-block; margin-left:6px;">
+                                <input type="hidden" name="status" value="Cancelled">
+                                <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+                            </form>
+                        {% elif appt.status.value == 'Completed' %}
+                            <a href="{{ url_for('add_treatment', appointment_id=appt.id) }}" class="btn btn-sm btn-primary">Add Treatment</a>
+                        {% else %}
+                            <!-- Cancelled: no actions -->
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}

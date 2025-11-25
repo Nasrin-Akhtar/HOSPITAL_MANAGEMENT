@@ -4,7 +4,7 @@
 {% block navlink%} 
 {% if role == 'admin' %}
 <a href="{{ url_for('add_doctor') }}" class="nav-item-link me-3 fw-light">Add Doctor</a>
-<a href ="{{url_for('admin_dashboard')}}" class ="nav-item-link me-3 fw-light">Dashboard</a>
+<a href="{{url_for('admin_dashboard')}}" class = "nav-item-link me-3 fw-light">Dashboard</a>
 {% endif %}
 <a href="{{ url_for('logout') }}" class="text-decoration-none">
     <button type="button" class="btn btn-primary me-2">Logout</button>
@@ -24,7 +24,7 @@
 
         <!-- Doctor Search Form -->
         <form class="d-flex justify-content-center mb-5" method="POST" action="{{url_for('admin_page') }}">
-            <div class="input-group w-75">
+            <div class="input-group w-50">
                 <input type="text" class="form-control" placeholder="Search by doctor name or registration ID..." name="query" value="{{ doctor_query or '' }}" required>
                 <button class="btn btn-outline-primary" type="submit" name="doctor_search" value="true">Search</button>
             </div>
@@ -80,11 +80,10 @@
 
     <!-- PATIENTS SEARCH SECTION -->
     <div class="city-details container border-bottom m-4 p-4">
-        
 
         <!-- Patient Search Form -->
         <form class="d-flex justify-content-center mb-5" method="POST" action="{{ url_for('admin_page') }}">
-            <div class="input-group w-75">
+            <div class="input-group w-50">
                 <input type="text" class="form-control" placeholder="Search by patient name or ID..." name="query" value="{{ query or '' }}" required>
                 <button class="btn btn-outline-success" type="submit" name="patient_search" value="true">Search</button>
             </div>
@@ -171,7 +170,15 @@
                         <td>{{ appointment.appointment_time.strftime('%H:%M') if appointment.appointment_time else 'N/A' }}</td>
                         <td>
                             {% if appointment.status %}
-                                <span class="badge bg-secondary">{{ appointment.status.value }}</span>
+                                {% if appointment.status.value == 'Completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif appointment.status.value == 'Cancelled' %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                {% elif appointment.status.value == 'Booked' or appointment.status.value == 'Upcoming' %}
+                                    <span class="badge bg-primary">{{ appointment.status.value }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ appointment.status.value }}</span>
+                                {% endif %}
                             {% else %}
                                 N/A
                             {% endif %}
@@ -196,6 +203,9 @@
         scrollbar-width: none;
     }
 
+    .scrolling-wrapper::-webkit-scrollbar {
+        display: none; 
+    }
     .scrolling-wrapper::-webkit-scrollbar {
         display: none; 
     }

@@ -34,6 +34,7 @@ class Doctor(Base):
     email = Column(String(255), nullable = False, unique = True, index = True)
     phone = Column(String(21), nullable = False, unique = True)
     password = Column(String(255), nullable = False)
+    fees = Column(Integer, nullable= False)
 
     specialization = Column(String(120), nullable=False, index=True)
     registration_no = Column(String(64), nullable=False, unique=True)
