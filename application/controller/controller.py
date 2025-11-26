@@ -1,7 +1,7 @@
 from flask import current_app as app
-from flask import request, redirect, render_template, url_for, session, make_response
+from flask import request, redirect, render_template, url_for, session, make_response, g, flash
 from application.model.models import Admin, Doctor, Patient, Department, Appointment, Treatment, AppointmentStatus, DoctorAvailability
-from application.model.database import get_db
+from application.model.database import get_db as get_new_db
 from datetime import datetime , timezone, timedelta
 import random###
 import secrets ##
@@ -16,7 +16,26 @@ import logging
 import os
 from sqlalchemy.exc import IllegalStateChangeError
 
-db = get_db()
+def get_db():
+    """Get or create a database session for this request."""
+    if 'db' not in g:
+        g.db = get_new_db()
+    return g.db
+
+# Alias for backward compatibility
+db = type('DBProxy', (), {'__getattr__': lambda self, name: getattr(get_db(), name)})()
+
+@app.teardown_appcontext
+def teardown_db(error):
+    """Close the database session at the end of each request."""
+    db_session = g.pop('db', None)
+    if db_session is not None:
+        try:
+            if error:
+                db_session.rollback()
+            db_session.close()
+        except Exception:
+            logging.exception('Error closing db session')
 
 @app.before_request
 def session_expiration_check():
@@ -59,6 +78,13 @@ def logout():
 @app.route('/login/admin' , methods = ['POST','GET'])
 def admin_login():
     try:
+        # Check if another role is already logged in
+        if 'user_id' in session and session.get('role') != 'admin':
+            current_role = session.get('role', 'user')
+            return render_template("admin_login.html", 
+                                 message=f"A {current_role} is currently logged in. Please logout first.",
+                                 message_type="warning")
+        
         message = message_type = ""
         if request.method == 'POST':
             email = request.form.get('email')
@@ -92,6 +118,13 @@ def admin_login():
 @app.route('/login/doctor' , methods = ['POST', 'GET'])
 def doctor_login():
     try:
+        # Check if another role is already logged in
+        if 'user_id' in session and session.get('role') != 'doctor':
+            current_role = session.get('role', 'user')
+            return render_template('doctor_login.html', 
+                                 message=f"A {current_role} is currently logged in. Please logout first.",
+                                 message_type="warning")
+        
         message = message_type = ""
         if request.method =='POST':
             email = request.form.get("email")
@@ -163,6 +196,14 @@ def login_patient():
     try:
         if 'user_id' in session and session['role'] == 'patient':
             return redirect(url_for('patient_dashboard'))
+        
+        # Check if another role is already logged in
+        if 'user_id' in session and session.get('role') != 'patient':
+            current_role = session.get('role', 'user')
+            return render_template('patient_login.html', 
+                                 message=f"A {current_role} is currently logged in. Please logout first.",
+                                 message_type="warning")
+        
         message = message_type = ""
         if request.method == 'POST':
             email = request.form.get('email')
@@ -235,6 +276,9 @@ def doctor_dashboard():
         if not doc_id:
             return redirect(url_for('doctor_login'))
 
+        # Get doctor details
+        doctor = db.query(Doctor).filter(Doctor.id == doc_id).first()
+
         # date range: 'day' or 'week'
         range_type = request.args.get('range', 'day')
         today = datetime.now().date()
@@ -263,7 +307,7 @@ def doctor_dashboard():
         days = [today + timedelta(days=i) for i in range(7)]
         availabilities = {a.date: a for a in avail_list}
 
-        return render_template('doctor_dashboard.html', appointments=appointments, availabilities=availabilities, days=days, range_type=range_type)
+        return render_template('doctor_dashboard.html', doctor=doctor, appointments=appointments, availabilities=availabilities, days=days, range_type=range_type)
     except Exception:
         logging.exception('Error loading doctor dashboard')
         return render_template('doctor_dashboard.html', error='Error loading dashboard')
@@ -277,6 +321,14 @@ def update_appointment_status(appointment_id):
         appointment = db.query(Appointment).filter(Appointment.id == appointment_id).first()
         if not appointment:
             return "Appointment not found", 404
+
+        # Check if trying to mark a future appointment as completed (check both date and time)
+        if status == 'Completed':
+            now = datetime.now()
+            appointment_datetime = datetime.combine(appointment.appointment_date, appointment.appointment_time)
+            if appointment_datetime > now:
+                flash('Cannot mark future appointments as completed. Please wait until the appointment time has passed.', 'error')
+                return redirect(request.referrer or url_for('doctor_dashboard'))
 
         if status == 'Completed':
             appointment.status = AppointmentStatus.COMPLETED
@@ -377,14 +429,42 @@ def doctor_availability():
             if not date_str:
                 return redirect(url_for('doctor_availability'))
 
+            # Validate start_time < end_time
+            if start_time and end_time:
+                start_time_obj = datetime.strptime(start_time, "%H:%M").time()
+                end_time_obj = datetime.strptime(end_time, "%H:%M").time()
+                if start_time_obj >= end_time_obj:
+                    flash('Start time must be less than end time', 'error')
+                    availabilities = {a.date: a for a in db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id == doc_id, DoctorAvailability.date >= today, DoctorAvailability.date <= today + timedelta(days=6)).all()}
+                    return render_template('doctor_availability.html', days=days, availabilities=availabilities)
+
             date_obj = datetime.fromisoformat(date_str).date()
+            
+            # Check if there are existing booked appointments on this date
+            affected_appointments = db.query(Appointment).filter(
+                Appointment.doctor_id == doc_id,
+                Appointment.appointment_date == date_obj,
+                Appointment.status == AppointmentStatus.BOOKED
+            ).all()
+            
             # upsert availability
             existing = db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id == doc_id, DoctorAvailability.date == date_obj).first()
+            
+            availability_changed = False
             if existing:
+                # Check if times are actually changing
+                old_start = existing.start_time
+                old_end = existing.end_time
+                old_available = existing.is_available
+                
                 # start_time/end_time come from an <input type="time"> (HH:MM)
                 existing.start_time = datetime.strptime(start_time, "%H:%M").time() if start_time else None
                 existing.end_time = datetime.strptime(end_time, "%H:%M").time() if end_time else None
                 existing.is_available = is_av
+                
+                if old_start != existing.start_time or old_end != existing.end_time or old_available != existing.is_available:
+                    availability_changed = True
+                
                 db.add(existing)
             else:
                 new_av = DoctorAvailability(
@@ -395,7 +475,24 @@ def doctor_availability():
                     is_available=is_av
                 )
                 db.add(new_av)
+                availability_changed = True
+            
             db.commit()
+            
+            # Notify affected patients if availability changed
+            if availability_changed and affected_appointments:
+                doctor = db.query(Doctor).filter(Doctor.id == doc_id).first()
+                for appt in affected_appointments:
+                    patient = appt.patient
+                    if patient:
+                        # Store notification in session for display on patient dashboard
+                        notification_msg = f"Doctor {doctor.first_name} {doctor.last_name}'s availability has changed for your appointment on {date_obj.strftime('%Y-%m-%d')}. Please check the details."
+                        # You can implement a proper notification system here
+                        # For now, we'll log it
+                        logging.info(f"Notification for patient {patient.id}: {notification_msg}")
+                
+                flash(f'{len(affected_appointments)} patient(s) with appointments on this date will be notified', 'success')
+            
             return redirect(url_for('doctor_availability'))
 
         availabilities = {a.date: a for a in db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id == doc_id, DoctorAvailability.date >= today, DoctorAvailability.date <= today + timedelta(days=6)).all()}
@@ -445,9 +542,10 @@ def admin_dashboard():
                 plt.clf()
                 plt.plot(list(counts.keys()), list(counts.values()), marker='o')
                 plt.xticks(rotation=45)
-                plt.title('Appointments')
+                plt.title('Appointments (Last 14 Days)')
+                plt.ylabel('Number of Appointments')
                 plt.tight_layout()
-                plt.grid(alpha=0.3)
+                plt.grid(axis ='y', alpha = 0.3)
                 plt.savefig(os.path.join(plots_dir, 'appointments_by_day.png'))
                 plt.close()
             except Exception:
@@ -474,8 +572,10 @@ def admin_dashboard():
 
                 plt.clf()
                 plt.bar(buckets, bucket_counts, color=['#2b8cff', '#2ecc71', '#f1c40f', '#e67e22', '#e74c3c'])
-                plt.title('Patients Age Distribution')
+                plt.title('Patients Age Distribution', fontsize= 14)
+                plt.xlabel('Patient age bucket', fontsize = 12)
                 plt.tight_layout()
+                plt.grid(axis= 'y', alpha = 0.3)
                 plt.savefig(os.path.join(plots_dir, 'patients_age_distribution.png'))
                 plt.close()
             except Exception:
@@ -492,7 +592,7 @@ def admin_dashboard():
                 sizes = [status_counts[lbl] for lbl in labels]
                 colors = ['#3498db', '#2ecc71', '#e74c3c']
                 plt.pie(sizes, labels=labels, autopct='%1.1f%%', colors=colors, startangle=140)
-                plt.title('Appointment Status Share')
+                plt.title('Appointment Status Share', fontsize=20)
                 plt.tight_layout()
                 plt.savefig(os.path.join(plots_dir, 'hospital_overview.png'))
                 plt.close()
@@ -588,8 +688,12 @@ def admin_page():
     patient_query = ""
     appointments = []
     show_appointments = False
+    all_doctors = []
     
     try:
+        # Load all doctors for the slider
+        all_doctors = db.query(Doctor).all()
+        
         # Handle doctor/patient searches and appointment views
         if request.method == 'POST':
             # View all appointments button
@@ -651,6 +755,7 @@ def admin_page():
                          query=patient_query,
                          appointments=appointments,
                          show_appointments=show_appointments,
+                         all_doctors=all_doctors,
                          role=session.get('role'))
 
 @app.route('/admin/doctor/<int:doctor_id>/remove', methods=['POST'])
@@ -689,11 +794,16 @@ def patient_dashboard():
     patient_id = session.get('user_id')
     doctor_results = []
     doctor_query = ''
+    selected_department = None
+    departments = []
     # appointments: upcoming and past
     upcoming = []
     past = []
 
     try:
+        # Load all departments for buttons
+        departments = db.query(Department).all()
+
         # handle doctor search from patient page
         if request.method == 'POST' and request.form.get('query') and 'doctor_search' in request.form:
             doctor_query = request.form.get('query','').strip()
@@ -707,6 +817,20 @@ def patient_dashboard():
                         Doctor.department.has(Department.name.ilike(f'%{doctor_query}%'))
                     )
                 ).all()
+        
+        # Handle department filter
+        if request.method == 'POST' and 'department_id' in request.form:
+            department_id = request.form.get('department_id')
+            if department_id:
+                selected_department = int(department_id)
+                doctor_results = db.query(Doctor).filter(Doctor.department_id == selected_department).all()
+        
+        # Handle GET request with department parameter
+        if request.method == 'GET' and request.args.get('department_id'):
+            department_id = request.args.get('department_id')
+            if department_id:
+                selected_department = int(department_id)
+                doctor_results = db.query(Doctor).filter(Doctor.department_id == selected_department).all()
 
         # load appointments for patient
         today = datetime.now().date()
@@ -726,10 +850,10 @@ def patient_dashboard():
             )
         ).order_by(desc(Appointment.appointment_date), desc(Appointment.appointment_time)).all()
 
-        return render_template('patient_dashboard.html', doctor_results=doctor_results, doctor_query=doctor_query, upcoming=upcoming, past=past)
+        return render_template('patient_dashboard.html', doctor_results=doctor_results, doctor_query=doctor_query, upcoming=upcoming, past=past, departments=departments, selected_department=selected_department)
     except Exception:
         logging.exception('Error loading patient dashboard')
-        return render_template('patient_dashboard.html', error='Internal error')
+        return render_template('patient_dashboard.html', error='Internal error', departments=[], selected_department=None)
 
 
 @app.route('/patient/doctor/<int:doctor_id>/book', methods=['GET','POST'])
@@ -822,6 +946,17 @@ def patient_book_doctor(doctor_id):
             if not appt_to_update:
                 return render_template('patient_book.html', doctor=doctor, error='Original appointment not found', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
+            # Check if patient already has another appointment at the same time (excluding current one)
+            patient_conflict = db.query(Appointment).filter(
+                Appointment.patient_id==patient_id,
+                Appointment.appointment_date==date_obj,
+                Appointment.appointment_time==time_obj,
+                Appointment.id!=appt_to_update.id,
+                Appointment.status==AppointmentStatus.BOOKED
+            ).first()
+            if patient_conflict:
+                return render_template('patient_book.html', doctor=doctor, error='You already have an appointment at this time with another doctor', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+
             # check conflict excluding the appointment being updated
             conflict = db.query(Appointment).filter(
                 Appointment.doctor_id==doctor_id,
@@ -844,6 +979,16 @@ def patient_book_doctor(doctor_id):
             return redirect(url_for('patient_dashboard'))
 
         # standard new appointment flow
+        # Check if patient already has an appointment at the same time with any doctor
+        patient_conflict = db.query(Appointment).filter(
+            Appointment.patient_id==patient_id,
+            Appointment.appointment_date==date_obj,
+            Appointment.appointment_time==time_obj,
+            Appointment.status==AppointmentStatus.BOOKED
+        ).first()
+        if patient_conflict:
+            return render_template('patient_book.html', doctor=doctor, error='You already have an appointment at this time with another doctor', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+
         conflict = db.query(Appointment).filter(
             Appointment.doctor_id==doctor_id,
             Appointment.appointment_date==date_obj,

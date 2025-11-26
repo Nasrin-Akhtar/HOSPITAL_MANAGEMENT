@@ -18,10 +18,33 @@
 
     <div class="card p-4 mb-4">
         <h4>Find Doctors</h4>
-        <form method="POST" action="{{ url_for('patient_dashboard') }}" class="d-flex">
-            <input type="text" name="query" class="form-control me-2" placeholder="Search by name or specialization..." value="{{ doctor_query or '' }}">
-            <button class="btn btn-outline-primary" type="submit" name="doctor_search">Search</button>
-        </form>
+        
+        <!-- Department Buttons -->
+        <div class="mb-3">
+            <h6>Browse by Department:</h6>
+            <div class="d-flex flex-wrap gap-2">
+                {% for dept in departments %}
+                <form method="POST" action="{{ url_for('patient_dashboard') }}" style="display:inline;">
+                    <input type="hidden" name="department_id" value="{{ dept.id }}">
+                    <button type="submit" class="btn {% if selected_department == dept.id %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                        {{ dept.name }}
+                    </button>
+                </form>
+                {% endfor %}
+                {% if selected_department %}
+                <a href="{{ url_for('patient_dashboard') }}" class="btn btn-outline-secondary">Clear Filter</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Search Form -->
+        <div>
+            <h6>Or Search:</h6>
+            <form method="POST" action="{{ url_for('patient_dashboard') }}" class="d-flex">
+                <input type="text" name="query" class="form-control me-2" placeholder="Search by name or specialization..." value="{{ doctor_query or '' }}">
+                <button class="btn btn-outline-primary" type="submit" name="doctor_search">Search</button>
+            </form>
+        </div>
     </div>
 
     {% if doctor_results and doctor_results|length > 0 %}

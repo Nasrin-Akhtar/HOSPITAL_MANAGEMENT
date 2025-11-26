@@ -9,7 +9,19 @@
 
 {% block content %}
 <div class="container py-4">
-    <h1 class="mb-3">Doctor Dashboard</h1>
+    <h1 class="mb-3">{{ doctor.first_name }}'s Dashboard</h1>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
     {% if message %}
     <div class="alert alert-danger">{{ message}}</div>
     {% endif %}
@@ -61,7 +73,11 @@
                                 <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
                             </form>
                         {% elif appt.status.value == 'Completed' %}
-                            <a href="{{ url_for('add_treatment', appointment_id=appt.id) }}" class="btn btn-sm btn-primary">Add Treatment</a>
+                            {% if not appt.treatment %}
+                                <a href="{{ url_for('add_treatment', appointment_id=appt.id) }}" class="btn btn-sm btn-primary">Add Treatment</a>
+                            {% else %}
+                                <span class="badge bg-info">Treatment Added</span>
+                            {% endif %}
                         {% else %}
                             <!-- Cancelled: no actions -->
                         {% endif %}
