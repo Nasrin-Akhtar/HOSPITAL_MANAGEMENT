@@ -362,6 +362,11 @@ def add_treatment(appointment_id):
         if not appointment:
             return "Appointment not found", 404
 
+        # Check if treatment already exists
+        if appointment.treatments:
+            # flash('Treatment already exists for this appointment', 'error')
+            return redirect(url_for('doctor_dashboard'))
+
         if request.method == 'POST':
             diagnosis = request.form.get('diagnosis')
             prescription = request.form.get('prescription')
@@ -574,6 +579,7 @@ def admin_dashboard():
                 plt.bar(buckets, bucket_counts, color=['#2b8cff', '#2ecc71', '#f1c40f', '#e67e22', '#e74c3c'])
                 plt.title('Patients Age Distribution', fontsize= 14)
                 plt.xlabel('Patient age bucket', fontsize = 12)
+                plt.ylabel('count', fontsize=12)
                 plt.tight_layout()
                 plt.grid(axis= 'y', alpha = 0.3)
                 plt.savefig(os.path.join(plots_dir, 'patients_age_distribution.png'))
@@ -588,11 +594,13 @@ def admin_dashboard():
                     status_counts[a.status.value] = status_counts.get(a.status.value, 0) + 1
 
                 plt.clf()
+                plt.figure(figsize=(10, 8))
                 labels = list(status_counts.keys())
                 sizes = [status_counts[lbl] for lbl in labels]
                 colors = ['#3498db', '#2ecc71', '#e74c3c']
-                plt.pie(sizes, labels=labels, autopct='%1.1f%%', colors=colors, startangle=140)
-                plt.title('Appointment Status Share', fontsize=20)
+                plt.pie(sizes, labels=labels, autopct='%1.1f%%', colors=colors, startangle=160, textprops={'fontsize': 16}, labeldistance=1.1)
+                plt.title('Appointment Status Share', fontsize=22)
+                plt.legend(labels, loc='best', fontsize=14)
                 plt.tight_layout()
                 plt.savefig(os.path.join(plots_dir, 'hospital_overview.png'))
                 plt.close()

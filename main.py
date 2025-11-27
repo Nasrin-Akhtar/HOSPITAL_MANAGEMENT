@@ -36,7 +36,7 @@ app = None
 def create_app() : 
     app = Flask(__name__, template_folder = 'templates') 
     app.secret_key = SECRET_KEY
-    app.permanent_session_lifetime = timedelta(minutes=2)
+    app.permanent_session_lifetime = timedelta(minutes=30)
     app.app_context().push()
     return app 
 
