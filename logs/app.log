@@ -10477,3 +10477,438 @@ KeyError: <Axes: >
 2025-11-28 00:33:37,474 - INFO -  * Restarting with stat
 2025-11-28 00:33:38,872 - WARNING -  * Debugger is active!
 2025-11-28 00:33:38,875 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 01:44:13,105 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-29 01:44:13,106 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-29 01:44:13,107 - INFO -  * Restarting with stat
+2025-11-29 01:44:14,439 - WARNING -  * Debugger is active!
+2025-11-29 01:44:14,453 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 01:44:16,620 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:16] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:44:16,647 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:16] "GET / HTTP/1.1" 200 -
+2025-11-29 01:44:16,873 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:16] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:16,904 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:16] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:20,638 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:20] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 01:44:20,638 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:20] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 01:44:20,690 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:20] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:26,416 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:26] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 01:44:26,463 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:26] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:44:26,513 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:26] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:28,104 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:28] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:44:28,139 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:28] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:32,136 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:32] "GET /patient/doctor/1/book HTTP/1.1" 200 -
+2025-11-29 01:44:32,137 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:32] "GET /patient/doctor/1/book HTTP/1.1" 200 -
+2025-11-29 01:44:32,172 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:32] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:34,140 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:34] "GET /patient/doctor/1/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 01:44:34,169 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:34] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:34,339 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:34] "GET /patient/doctor/1/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 01:44:34,376 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:34] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:37,771 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:37] "POST /patient/doctor/1/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 01:44:37,808 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:37] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:42,732 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:42] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:44:42,764 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:42] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:46,007 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:46] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:44:46,034 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:46] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:47,448 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:47] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 01:44:47,481 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:49,402 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:49] "GET /patient/doctor/4/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 01:44:49,435 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:49] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:44:55,572 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:55] "[32mPOST /patient/doctor/4/book?date=2025-11-29 HTTP/1.1[0m" 302 -
+2025-11-29 01:44:55,577 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:55] "POST /patient/doctor/4/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 01:44:55,607 - INFO - 127.0.0.1 - - [29/Nov/2025 01:44:55] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:45:02,837 - INFO - 127.0.0.1 - - [29/Nov/2025 01:45:02] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:45:02,872 - INFO - 127.0.0.1 - - [29/Nov/2025 01:45:02] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:18,357 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:18] "GET /patient/doctor/4/book?date=2025-11-29&reschedule_id=13 HTTP/1.1" 200 -
+2025-11-29 01:46:18,390 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:18] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:22,851 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:22] "[32mPOST /patient/doctor/4/book?date=2025-11-29&reschedule_id=13 HTTP/1.1[0m" 302 -
+2025-11-29 01:46:22,879 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:22] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:46:22,923 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:22] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:31,443 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:31] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:46:31,472 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:31] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:33,160 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:33] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 01:46:33,191 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:33] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:38,434 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:38] "[32mPOST /patient/doctor/4/book HTTP/1.1[0m" 302 -
+2025-11-29 01:46:38,461 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:38] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:46:38,505 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:38] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:44,632 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:44] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:46:44,639 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:44] "GET / HTTP/1.1" 200 -
+2025-11-29 01:46:44,688 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:44] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:44,695 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:44] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 01:46:47,796 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:47] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-29 01:46:47,796 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:47] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-29 01:46:47,830 - INFO - 127.0.0.1 - - [29/Nov/2025 01:46:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:47:01,743 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:01] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 01:47:01,749 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:01] "GET /login/doctor?mesage_type=warning&message=akhtar2002@gmail.com+doesn't+exist HTTP/1.1" 200 -
+2025-11-29 01:47:01,792 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:01] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:47:10,603 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:10] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 01:47:10,609 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:10] "GET /login/doctor?mesage_type=warning&message=nisha@gmail.com+doesn't+exist HTTP/1.1" 200 -
+2025-11-29 01:47:10,643 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:10] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:47:20,009 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:20] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 01:47:20,023 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:20] "GET /login/doctor?mesage_type=warning&message=nisha56@gmail.com+doesn't+exist HTTP/1.1" 200 -
+2025-11-29 01:47:20,058 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:20] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:47:56,801 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:56] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 01:47:56,868 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:56] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 01:47:56,901 - INFO - 127.0.0.1 - - [29/Nov/2025 01:47:56] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:00,114 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:00] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-29 01:48:00,147 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:00] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:00,244 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:00] "GET /doctor/dashboard?range=week HTTP/1.1" 200 -
+2025-11-29 01:48:00,278 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:00] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:01,226 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:01] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 01:48:01,226 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:01] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 01:48:01,268 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:01] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:32,095 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:32] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 01:48:32,113 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:32] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 01:48:32,152 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:32] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:37,119 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:37] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 01:48:37,136 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:37] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 01:48:37,165 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:37] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:42,361 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:42] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 01:48:42,392 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:42] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:48,104 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:48] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:48:48,111 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:48] "GET / HTTP/1.1" 200 -
+2025-11-29 01:48:48,157 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:48] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:48,160 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:48] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:49,528 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:49] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 01:48:49,573 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:49] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:48:56,994 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:56] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 01:48:57,011 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:57] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:48:57,051 - INFO - 127.0.0.1 - - [29/Nov/2025 01:48:57] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:49:01,732 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:01] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:49:01,774 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:01] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:49:03,762 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:03] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 01:49:03,794 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:03] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:49:11,057 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:11] "[32mPOST /patient/doctor/3/book HTTP/1.1[0m" 302 -
+2025-11-29 01:49:11,067 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:11] "POST /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 01:49:11,109 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:11] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:49:16,113 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:16] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:49:16,147 - INFO - 127.0.0.1 - - [29/Nov/2025 01:49:16] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:52:52,923 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 01:52:53,276 - INFO -  * Restarting with stat
+2025-11-29 01:52:55,681 - WARNING -  * Debugger is active!
+2025-11-29 01:52:55,683 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 01:53:51,779 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:51] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:53:51,860 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:51] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:53:51,910 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:51] "GET / HTTP/1.1" 200 -
+2025-11-29 01:53:51,914 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:51] "GET / HTTP/1.1" 200 -
+2025-11-29 01:53:52,039 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:52] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:53:52,039 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:52] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 01:53:53,586 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:53] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 01:53:53,635 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:53] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:53:59,762 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:59] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 01:53:59,827 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:59] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:53:59,873 - INFO - 127.0.0.1 - - [29/Nov/2025 01:53:59] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:04,668 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:04] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:54:04,703 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:04] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:06,429 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:06] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 01:54:06,473 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:06] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:11,498 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:11] "[32mPOST /patient/doctor/3/book HTTP/1.1[0m" 302 -
+2025-11-29 01:54:11,533 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:11] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:54:11,583 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:11] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:18,718 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:18] "[32mPOST /patient/appointment/15/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:54:18,750 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:18] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:54:18,797 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:18] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:24,689 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:24] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:54:24,721 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:24] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:28,551 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:28] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 01:54:28,583 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:28] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:54:35,586 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:35] "[32mPOST /patient/doctor/3/book HTTP/1.1[0m" 302 -
+2025-11-29 01:54:35,612 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:35] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:54:35,659 - INFO - 127.0.0.1 - - [29/Nov/2025 01:54:35] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:55:52,197 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 01:55:52,441 - INFO -  * Restarting with stat
+2025-11-29 01:55:54,849 - WARNING -  * Debugger is active!
+2025-11-29 01:55:54,852 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 01:56:25,553 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:25] "[32mPOST /patient/appointment/13/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:56:25,619 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:25] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:25,722 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:25] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:27,192 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:27] "[32mPOST /patient/appointment/14/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:56:27,224 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:27] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:27,280 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:27] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:28,435 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:28] "[32mPOST /patient/appointment/17/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:56:28,461 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:28] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:28,504 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:28] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:29,281 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:29] "[32mPOST /patient/appointment/16/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:56:29,457 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:29] "[32mPOST /patient/appointment/16/cancel HTTP/1.1[0m" 302 -
+2025-11-29 01:56:29,499 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:29] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:29,549 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:29] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:31,983 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:31] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:32,015 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:32] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:34,033 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:34] "[35m[1mGET /patient/doctor/4/book HTTP/1.1[0m" 500 -
+2025-11-29 01:56:34,127 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:34] "GET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-11-29 01:56:34,146 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:34] "GET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-11-29 01:56:34,212 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:34] "GET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=console.png&s=zCBU1vmHGL31vP6qlg3L HTTP/1.1" 200 -
+2025-11-29 01:56:34,220 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:34] "GET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-11-29 01:56:39,071 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:39] "[35m[1mGET /patient/doctor/4/book HTTP/1.1[0m" 500 -
+2025-11-29 01:56:39,093 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:39] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-29 01:56:39,099 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:39] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-29 01:56:39,107 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:39] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=console.png&s=zCBU1vmHGL31vP6qlg3L HTTP/1.1[0m" 304 -
+2025-11-29 01:56:39,114 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:39] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:41,324 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:41] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:43,168 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:43] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 01:56:43,183 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:43] "GET / HTTP/1.1" 200 -
+2025-11-29 01:56:43,222 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:43] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:43,226 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:43] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:44,168 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:44] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 01:56:44,205 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:44] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:51,332 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:51] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 01:56:51,344 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:51] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:51,386 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:51] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:53,202 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:53] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 01:56:53,237 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:53] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 01:56:54,742 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:54] "[35m[1mGET /patient/doctor/4/book HTTP/1.1[0m" 500 -
+2025-11-29 01:56:54,767 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:54] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-29 01:56:54,771 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:54] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-29 01:56:54,782 - INFO - 127.0.0.1 - - [29/Nov/2025 01:56:54] "[36mGET /patient/doctor/4/book?__debugger__=yes&cmd=resource&f=console.png&s=zCBU1vmHGL31vP6qlg3L HTTP/1.1[0m" 304 -
+2025-11-29 01:57:28,729 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 01:57:29,053 - INFO -  * Restarting with stat
+2025-11-29 02:00:10,048 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-29 02:00:10,048 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-29 02:00:10,049 - INFO -  * Restarting with stat
+2025-11-29 02:00:11,322 - WARNING -  * Debugger is active!
+2025-11-29 02:00:11,325 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 02:00:14,324 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:14] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:00:14,375 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:14] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:00:14,434 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:14] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:14,467 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:14] "GET /static/assets/logo.png HTTP/1.1" 200 -
+2025-11-29 02:00:17,032 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:17] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:00:17,069 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:17] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:20,602 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:20] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:00:20,635 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:20] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:22,241 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:22] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:00:22,268 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:22] "GET / HTTP/1.1" 200 -
+2025-11-29 02:00:22,313 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:22] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:22,326 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:22] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:23,172 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:23] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 02:00:23,215 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:23] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:30,327 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:30] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 02:00:30,342 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:30] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:00:30,381 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:30] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:32,397 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:32] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:00:32,432 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:32] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:33,716 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:33] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:00:33,762 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:33] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:41,453 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:41] "[32mPOST /patient/doctor/4/book HTTP/1.1[0m" 302 -
+2025-11-29 02:00:41,480 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:41] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:00:41,527 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:41] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:45,956 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:45] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:00:45,992 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:45] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:47,756 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:47] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 02:00:47,790 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:00:50,618 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:50] "GET /patient/doctor/3/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 02:00:50,652 - INFO - 127.0.0.1 - - [29/Nov/2025 02:00:50] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:02,511 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:02] "POST /patient/doctor/3/book?date=2025-11-29 HTTP/1.1" 200 -
+2025-11-29 02:01:02,546 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:02] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:08,262 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:08] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:01:08,294 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:08] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:10,928 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:10] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:01:10,961 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:10] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:12,908 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:12] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 02:01:12,942 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:12] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:17,056 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:17] "[32mPOST /patient/doctor/3/book HTTP/1.1[0m" 302 -
+2025-11-29 02:01:17,078 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:17] "POST /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 02:01:17,122 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:17] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:24,311 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:24] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:01:24,344 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:24] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:38,276 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:38] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:01:38,305 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:38] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:41,748 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:41] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:01:41,755 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:41] "GET / HTTP/1.1" 200 -
+2025-11-29 02:01:41,790 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:41] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:41,802 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:41] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:42,902 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:42] "GET /login/admin HTTP/1.1" 200 -
+2025-11-29 02:01:42,954 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:42] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:01:50,290 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:50] "[32mPOST /login/admin HTTP/1.1[0m" 302 -
+2025-11-29 02:01:50,499 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:50] "GET /admin/page HTTP/1.1" 200 -
+2025-11-29 02:01:50,537 - INFO - 127.0.0.1 - - [29/Nov/2025 02:01:50] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:02:00,659 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:00] "POST /admin/page HTTP/1.1" 200 -
+2025-11-29 02:02:00,696 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:00] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:02:16,196 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:16] "POST /admin/page HTTP/1.1" 200 -
+2025-11-29 02:02:16,232 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:16] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:02:23,439 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:23] "POST /admin/page HTTP/1.1" 200 -
+2025-11-29 02:02:23,471 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:23] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:02:34,462 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-11-29 02:02:34,468 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-11-29 02:02:35,700 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:35] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-29 02:02:35,745 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:35] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:02:35,753 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:35] "GET /static/plots/patients_age_distribution.png HTTP/1.1" 200 -
+2025-11-29 02:02:35,756 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:35] "GET /static/plots/hospital_overview.png HTTP/1.1" 200 -
+2025-11-29 02:02:35,757 - INFO - 127.0.0.1 - - [29/Nov/2025 02:02:35] "GET /static/plots/appointments_by_day.png HTTP/1.1" 200 -
+2025-11-29 02:03:03,063 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-11-29 02:03:03,065 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-11-29 02:03:03,753 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:03] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-11-29 02:03:03,791 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:03] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:03,795 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:03] "GET /static/plots/hospital_overview.png HTTP/1.1" 200 -
+2025-11-29 02:03:03,800 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:03] "GET /static/plots/appointments_by_day.png HTTP/1.1" 200 -
+2025-11-29 02:03:03,801 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:03] "GET /static/plots/patients_age_distribution.png HTTP/1.1" 200 -
+2025-11-29 02:03:05,208 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:05] "GET /admin/doctor/add HTTP/1.1" 200 -
+2025-11-29 02:03:05,306 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:05] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:07,567 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:03:07,575 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "GET / HTTP/1.1" 200 -
+2025-11-29 02:03:07,613 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:07,617 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:07,678 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 02:03:07,720 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:07] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:10,082 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:10] "GET / HTTP/1.1" 200 -
+2025-11-29 02:03:10,121 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:10] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:10,123 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:10] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:24,748 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:24] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-29 02:03:24,784 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:24] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:41,447 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:41] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 02:03:41,676 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:41] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:03:41,724 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:41] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:03:50,734 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:50] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:03:50,765 - INFO - 127.0.0.1 - - [29/Nov/2025 02:03:50] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:06:33,060 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 02:06:33,325 - INFO -  * Restarting with stat
+2025-11-29 02:06:35,803 - WARNING -  * Debugger is active!
+2025-11-29 02:06:35,806 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 02:08:09,129 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 02:08:09,351 - INFO -  * Restarting with stat
+2025-11-29 02:08:10,600 - WARNING -  * Debugger is active!
+2025-11-29 02:08:10,602 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 02:08:25,938 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:25] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:08:26,024 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:26] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:29,468 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:29] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:08:29,474 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:29] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:08:29,510 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:29] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:32,859 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:32] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:08:32,889 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:32] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:35,313 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:35] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:08:35,342 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:35] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:39,938 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:39] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:08:39,976 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:39] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:43,991 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:43] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:08:44,000 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:44] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:08:44,030 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:44] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:46,487 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:46] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:08:46,526 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:46] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:50,592 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:50] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:08:50,610 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:50] "GET / HTTP/1.1" 200 -
+2025-11-29 02:08:50,645 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:50] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:50,649 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:50] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:08:51,875 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:51] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-29 02:08:51,917 - INFO - 127.0.0.1 - - [29/Nov/2025 02:08:51] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:09:04,005 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:04] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 02:09:04,016 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:04] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:09:04,054 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:04] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:09:06,784 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:06] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:09:06,821 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:06] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:09:12,027 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:12] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:09:12,036 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:12] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:09:12,068 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:12] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:09:14,874 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:14] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:09:14,904 - INFO - 127.0.0.1 - - [29/Nov/2025 02:09:14] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:33,447 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:33] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:11:33,481 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:33] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:35,419 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:35] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:11:35,447 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:35] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:36,474 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:36] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:11:36,505 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:36] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:38,755 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:38] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:11:38,787 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:38] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:41,704 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:11:41,712 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:11:41,751 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:41,864 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:11:41,870 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:11:41,903 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:41] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:44,005 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:44] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:11:44,015 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:44] "GET / HTTP/1.1" 200 -
+2025-11-29 02:11:44,056 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:44] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:44,059 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:44] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:45,025 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:45] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 02:11:45,065 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:45] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:45,109 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:45] "GET / HTTP/1.1" 200 -
+2025-11-29 02:11:45,142 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:45] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:45,150 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:45] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:47,091 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:47] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 02:11:47,130 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:53,157 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:53] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 02:11:53,197 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:53] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:11:53,239 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:53] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:55,216 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:55] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:11:55,249 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:55] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:11:57,203 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:57] "GET /patient/doctor/3/book HTTP/1.1" 200 -
+2025-11-29 02:11:57,234 - INFO - 127.0.0.1 - - [29/Nov/2025 02:11:57] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:01,001 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:01] "[32mPOST /patient/doctor/3/book HTTP/1.1[0m" 302 -
+2025-11-29 02:12:01,023 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:01] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:01,067 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:01] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:05,936 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:05] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:05,969 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:05] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:07,938 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:07] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:12:07,969 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:07] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:15,584 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:15] "POST /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:12:15,619 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:15] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:20,587 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:20] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:20,618 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:20] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:25,459 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:25] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:25,490 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:25] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:27,425 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:27] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:12:27,460 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:27] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:31,194 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:31] "POST /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:12:31,230 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:31] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:33,967 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:33] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:34,015 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:34] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:39,058 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:39] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:39,085 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:39] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:45,417 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:45] "POST /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:45,449 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:45] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:47,321 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:47] "GET /patient/doctor/4/book HTTP/1.1" 200 -
+2025-11-29 02:12:47,353 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:51,578 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:51] "[32mPOST /patient/doctor/4/book HTTP/1.1[0m" 302 -
+2025-11-29 02:12:51,611 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:51] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:12:51,659 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:51] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:56,263 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:56] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:12:56,271 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:56] "GET / HTTP/1.1" 200 -
+2025-11-29 02:12:56,303 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:56] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:12:56,309 - INFO - 127.0.0.1 - - [29/Nov/2025 02:12:56] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:13:33,358 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 02:13:33,638 - INFO -  * Restarting with stat
+2025-11-29 02:13:36,340 - WARNING -  * Debugger is active!
+2025-11-29 02:13:36,343 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 02:14:11,022 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:11] "GET / HTTP/1.1" 200 -
+2025-11-29 02:14:11,139 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:11] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:11,139 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:11] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:24,112 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:24] "GET /login/doctor HTTP/1.1" 200 -
+2025-11-29 02:14:24,146 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:24] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:38,691 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:38] "[32mPOST /login/doctor HTTP/1.1[0m" 302 -
+2025-11-29 02:14:38,728 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:38] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:14:38,768 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:38] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:42,258 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:42] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:14:42,291 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:42] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:46,274 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:46] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:14:46,280 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:46] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:14:46,310 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:46] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:14:47,869 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:47] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:14:47,877 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:47] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:14:47,909 - INFO - 127.0.0.1 - - [29/Nov/2025 02:14:47] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:15:12,387 - INFO - 127.0.0.1 - - [29/Nov/2025 02:15:12] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:15:13,245 - INFO - 127.0.0.1 - - [29/Nov/2025 02:15:13] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:17:04,700 - INFO -  * Detected change in 'D:\\hospital_management\\application\\controller\\controller.py', reloading
+2025-11-29 02:17:04,919 - INFO -  * Restarting with stat
+2025-11-29 02:17:06,323 - WARNING -  * Debugger is active!
+2025-11-29 02:17:06,326 - INFO -  * Debugger PIN: 787-300-090
+2025-11-29 02:17:25,154 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:25] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:17:25,208 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:25] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:17:25,232 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:25] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:25,240 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:25] "GET /static/assets/logo.png HTTP/1.1" 200 -
+2025-11-29 02:17:26,826 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:26] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:17:26,858 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:26] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:29,523 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:29] "[32mPOST /doctor/availability HTTP/1.1[0m" 302 -
+2025-11-29 02:17:29,538 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:29] "GET /doctor/availability HTTP/1.1" 200 -
+2025-11-29 02:17:29,576 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:29] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:33,012 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:33] "GET /doctor/dashboard HTTP/1.1" 200 -
+2025-11-29 02:17:33,056 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:33] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:35,509 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:35] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:17:35,526 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:35] "GET / HTTP/1.1" 200 -
+2025-11-29 02:17:35,564 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:35] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:35,568 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:35] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:37,665 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:37] "GET /login/patient HTTP/1.1" 200 -
+2025-11-29 02:17:37,703 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:37] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:43,498 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:43] "[32mPOST /login/patient HTTP/1.1[0m" 302 -
+2025-11-29 02:17:43,532 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:43] "GET /patient/dashboard HTTP/1.1" 200 -
+2025-11-29 02:17:43,575 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:43] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:48,795 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:48] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-29 02:17:48,804 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:48] "GET / HTTP/1.1" 200 -
+2025-11-29 02:17:48,843 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:48] "[36mGET /static/assets/logo.png HTTP/1.1[0m" 304 -
+2025-11-29 02:17:48,844 - INFO - 127.0.0.1 - - [29/Nov/2025 02:17:48] "[36mGET /static/assets/home.png HTTP/1.1[0m" 304 -

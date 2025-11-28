@@ -44,6 +44,7 @@
                         <input type="time" name="end_time" class="form-control" value="{{ av.end_time.strftime('%H:%M') if av and av.end_time else '' }}">
                     </div>
                     <div class="mb-2 form-check">
+                        <input type="hidden" name="is_available" value="false">
                         <input class="form-check-input" type="checkbox" value="true" id="is_available_{{ loop.index }}" name="is_available" {% if av and av.is_available %}checked{% endif %}>
                         <label class="form-check-label" for="is_available_{{ loop.index }}">Available</label>
                     </div>

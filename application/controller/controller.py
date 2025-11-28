@@ -429,7 +429,9 @@ def doctor_availability():
             date_str = request.form.get('date')
             start_time = request.form.get('start_time')
             end_time = request.form.get('end_time')
-            is_av = request.form.get('is_available', 'true') == 'true'
+            # Get last value (checkbox overrides hidden field if checked)
+            is_available_values = request.form.getlist('is_available')
+            is_av = is_available_values[-1] == 'true' if is_available_values else False
 
             if not date_str:
                 return redirect(url_for('doctor_availability'))
@@ -482,22 +484,28 @@ def doctor_availability():
                 db.add(new_av)
                 availability_changed = True
             
+            # If doctor marks unavailable, cancel all booked appointments for that date
+            cancelled_count = 0
+            if not is_av and affected_appointments:
+                for appt in affected_appointments:
+                    appt.status = AppointmentStatus.CANCELLED
+                    appt.cancelled_at = datetime.utcnow()
+                    db.add(appt)
+                    cancelled_count += 1
+                flash(f'All {cancelled_count} booked appointments for this date have been cancelled.', 'success')
+
             db.commit()
-            
-            # Notify affected patients if availability changed
-            if availability_changed and affected_appointments:
+
+            # Notify affected patients if availability changed (other than full cancellation)
+            if availability_changed and is_av and affected_appointments:
                 doctor = db.query(Doctor).filter(Doctor.id == doc_id).first()
                 for appt in affected_appointments:
                     patient = appt.patient
                     if patient:
-                        # Store notification in session for display on patient dashboard
                         notification_msg = f"Doctor {doctor.first_name} {doctor.last_name}'s availability has changed for your appointment on {date_obj.strftime('%Y-%m-%d')}. Please check the details."
-                        # You can implement a proper notification system here
-                        # For now, we'll log it
                         logging.info(f"Notification for patient {patient.id}: {notification_msg}")
-                
                 flash(f'{len(affected_appointments)} patient(s) with appointments on this date will be notified', 'success')
-            
+
             return redirect(url_for('doctor_availability'))
 
         availabilities = {a.date: a for a in db.query(DoctorAvailability).filter(DoctorAvailability.doctor_id == doc_id, DoctorAvailability.date >= today, DoctorAvailability.date <= today + timedelta(days=6)).all()}
@@ -987,29 +995,35 @@ def patient_book_doctor(doctor_id):
             return redirect(url_for('patient_dashboard'))
 
         # standard new appointment flow
-        # Check if patient already has an appointment at the same time with any doctor
-        patient_conflict = db.query(Appointment).filter(
-            Appointment.patient_id==patient_id,
-            Appointment.appointment_date==date_obj,
-            Appointment.appointment_time==time_obj,
-            Appointment.status==AppointmentStatus.BOOKED
-        ).first()
-        if patient_conflict:
-            return render_template('patient_book.html', doctor=doctor, error='You already have an appointment at this time with another doctor', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+    # Block if patient has a BOOKED appointment that overlaps with the requested time window (30 min)
+    requested_start = datetime.combine(date_obj, time_obj)
+    requested_end = requested_start + timedelta(minutes=30)
+    patient_conflict = db.query(Appointment).filter(
+            Appointment.patient_id == patient_id,
+            Appointment.appointment_date == date_obj,
+            Appointment.status == AppointmentStatus.BOOKED
+        ).all()
+    for appt in patient_conflict:
+            appt_start = datetime.combine(appt.appointment_date, appt.appointment_time)
+            appt_end = appt_start + timedelta(minutes=30)
+            # If windows overlap
+            if (requested_start < appt_end and requested_end > appt_start):
+                return render_template('patient_book.html', doctor=doctor, error='You already have an overlapping appointment with another doctor in this time window', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
-        conflict = db.query(Appointment).filter(
-            Appointment.doctor_id==doctor_id,
-            Appointment.appointment_date==date_obj,
-            Appointment.appointment_time==time_obj,
-            Appointment.status==AppointmentStatus.BOOKED
+        # Also block if this doctor already has a BOOKED appointment at this time
+    doctor_conflict = db.query(Appointment).filter(
+            Appointment.doctor_id == doctor_id,
+            Appointment.appointment_date == date_obj,
+            Appointment.appointment_time == time_obj,
+            Appointment.status == AppointmentStatus.BOOKED
         ).first()
-        if conflict:
-            return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+    if doctor_conflict:
+         return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
-        new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason, status=AppointmentStatus.BOOKED)
-        db.add(new_appt)
-        db.commit()
-        return redirect(url_for('patient_dashboard'))
+    new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason, status=AppointmentStatus.BOOKED)
+    db.add(new_appt)
+    db.commit()
+    return redirect(url_for('patient_dashboard'))
 
     # GET: show next 14 days availability summary
     today = datetime.now().date()
