@@ -995,15 +995,15 @@ def patient_book_doctor(doctor_id):
             return redirect(url_for('patient_dashboard'))
 
         # standard new appointment flow
-    # Block if patient has a BOOKED appointment that overlaps with the requested time window (30 min)
-    requested_start = datetime.combine(date_obj, time_obj)
-    requested_end = requested_start + timedelta(minutes=30)
-    patient_conflict = db.query(Appointment).filter(
+        # Block if patient has a BOOKED appointment that overlaps with the requested time window (30 min)
+        requested_start = datetime.combine(date_obj, time_obj)
+        requested_end = requested_start + timedelta(minutes=30)
+        patient_conflict = db.query(Appointment).filter(
             Appointment.patient_id == patient_id,
             Appointment.appointment_date == date_obj,
             Appointment.status == AppointmentStatus.BOOKED
         ).all()
-    for appt in patient_conflict:
+        for appt in patient_conflict:
             appt_start = datetime.combine(appt.appointment_date, appt.appointment_time)
             appt_end = appt_start + timedelta(minutes=30)
             # If windows overlap
@@ -1011,19 +1011,19 @@ def patient_book_doctor(doctor_id):
                 return render_template('patient_book.html', doctor=doctor, error='You already have an overlapping appointment with another doctor in this time window', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
         # Also block if this doctor already has a BOOKED appointment at this time
-    doctor_conflict = db.query(Appointment).filter(
+        doctor_conflict = db.query(Appointment).filter(
             Appointment.doctor_id == doctor_id,
             Appointment.appointment_date == date_obj,
             Appointment.appointment_time == time_obj,
             Appointment.status == AppointmentStatus.BOOKED
         ).first()
-    if doctor_conflict:
-         return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
+        if doctor_conflict:
+            return render_template('patient_book.html', doctor=doctor, error='Time slot already booked', days=days, availabilities=avail_map, slots_map=slots_map, selected_date=date_str, reschedule_id=reschedule_id)
 
-    new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason, status=AppointmentStatus.BOOKED)
-    db.add(new_appt)
-    db.commit()
-    return redirect(url_for('patient_dashboard'))
+        new_appt = Appointment(patient_id=patient_id, doctor_id=doctor_id, appointment_date=date_obj, appointment_time=time_obj, reason=reason, status=AppointmentStatus.BOOKED)
+        db.add(new_appt)
+        db.commit()
+        return redirect(url_for('patient_dashboard'))
 
     # GET: show next 14 days availability summary
     today = datetime.now().date()
