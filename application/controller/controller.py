@@ -74,7 +74,9 @@ def logout():
     return resp
 
   
-
+@app.route('/login/dummy',methods=['POST', 'GET'])
+def dummy_login():
+    return render_template("dummy_login.html")
 @app.route('/login/admin' , methods = ['POST','GET'])
 def admin_login():
     try:
